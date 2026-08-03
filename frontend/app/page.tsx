@@ -16,33 +16,6 @@ function Arrow() {
   );
 }
 
-const engineeringPoints = [
-  {
-    number: "01",
-    code: "DAMAGE ANALYSIS",
-    title: "Начинаем с дефектовки",
-    text: "Не маскируем последствия удара. Сначала определяем повреждённые зоны, скрытые риски и последовательность восстановления."
-  },
-  {
-    number: "02",
-    code: "FRAME RESTORATION",
-    title: "Возвращаем геометрию",
-    text: "Работаем с формой кузова, сопряжениями деталей и силовыми элементами — до покраски и финишной сборки."
-  },
-  {
-    number: "03",
-    code: "PAINT CONTROL",
-    title: "Контролируем покрытие",
-    text: "Подготовка, подбор оттенка и нанесение покрытия рассматриваются как единый технологический процесс."
-  },
-  {
-    number: "04",
-    code: "FINAL QC",
-    title: "Проверяем перед выдачей",
-    text: "Финальный контроль включает поверхность, зазоры, комплектность и визуальную целостность автомобиля."
-  }
-] as const;
-
 const trustItems = [
   {
     code: "EXPERTISE",
@@ -63,6 +36,56 @@ const trustItems = [
     code: "QUALITY",
     value: "FINAL INSPECTION",
     text: "Автомобиль проходит итоговую проверку сборки, сопряжений и качества покрытия перед передачей владельцу."
+  }
+] as const;
+
+const teamRoles = [
+  {
+    code: "INTAKE",
+    title: "Мастер-приёмщик",
+    text: "Фиксирует задачу, осматривает автомобиль и переводит повреждение в понятный план дефектовки."
+  },
+  {
+    code: "BODY",
+    title: "Кузовной мастер",
+    text: "Восстанавливает геометрию и форму деталей, контролируя сопряжения, точки крепления и зазоры."
+  },
+  {
+    code: "PAINT",
+    title: "Маляр-колорист",
+    text: "Готовит поверхность, подбирает оттенок и формирует равномерное лакокрасочное покрытие."
+  },
+  {
+    code: "ASSEMBLY / QC",
+    title: "Сборка и контроль",
+    text: "Возвращает автомобиль в комплектное состояние и проводит финальную проверку результата."
+  }
+] as const;
+
+const questions = [
+  {
+    question: "Можно ли оценить стоимость ремонта по фотографиям?",
+    answer: "По фотографиям можно определить вероятный сценарий ремонта и подготовиться к осмотру. Точная стоимость формируется после очной дефектовки и проверки скрытых повреждений."
+  },
+  {
+    question: "Какие фотографии лучше отправить?",
+    answer: "Нужны общий вид автомобиля, крупный план повреждения и несколько ракурсов с расстояния. Если деталь смещена, добавьте фото зазоров и мест крепления."
+  },
+  {
+    question: "Сколько времени занимает кузовной ремонт?",
+    answer: "Срок зависит от объёма разборки, наличия деталей, сложности восстановления и технологии окраски. Конкретный график согласуется после дефектовки автомобиля."
+  },
+  {
+    question: "Обязательно ли менять повреждённую деталь?",
+    answer: "Нет. Решение принимается по состоянию металла, геометрии, креплений и требованиям безопасности. Если деталь можно качественно восстановить, мастер предложит этот вариант."
+  },
+  {
+    question: "Можно ли приехать без предварительной записи?",
+    answer: "Перед визитом лучше позвонить и согласовать время осмотра. Так мастер сможет принять автомобиль без лишнего ожидания и уделить дефектовке достаточно времени."
+  },
+  {
+    question: "Как подтверждаются объём работ и гарантийные условия?",
+    answer: "Перечень операций, сроки, материалы и применимые гарантийные условия фиксируются для конкретного заказа после согласования результатов осмотра."
   }
 ] as const;
 
@@ -171,46 +194,24 @@ export default function Home() {
 
 
 
-        <section className="section engineering-section" id="engineering">
-          <div className="shell">
-            <div className="section-heading split-heading" data-reveal>
-              <div>
-                <span className="section-kicker">ENGINEERING STANDARD / 01</span>
-                <h2>Не гараж.<br />Центр восстановления.</h2>
-              </div>
-              <div className="heading-aside">
-                <p>Автомобиль проходит последовательный цикл: диагностика, восстановление кузова, окраска, сборка и контроль качества.</p>
-                <span>ESTET RESTORATION PROTOCOL</span>
-              </div>
-            </div>
-
-            <div className="engineering-grid">
-              {engineeringPoints.map((item) => (
-                <article className="engineering-card" key={item.number} data-reveal>
-                  <div className="engineering-card-head">
-                    <span>{item.number}</span>
-                    <i>{item.code}</i>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <div className="engineering-line" />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-       
-
-        
-
-       
-
-        
-
         <section className="section estimate-section" id="estimate">
           <div className="shell">
             <PhotoEstimate />
+          </div>
+        </section>
+
+        <section className="section team-section" id="team">
+          <div className="shell">
+            <h2 className="simple-block-title" data-reveal>Команда</h2>
+
+            <div className="team-cards">
+              {teamRoles.map((role) => (
+                <article key={role.code} data-reveal>
+                  <h3>{role.title}</h3>
+                  <p>{role.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -241,11 +242,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section questions-section" id="questions">
+          <div className="shell">
+            <h2 className="simple-block-title questions-title" data-reveal>Вопросы</h2>
+
+            <div className="questions-list">
+              {questions.map((item) => (
+                <details key={item.question} data-reveal>
+                  <summary>
+                    <strong>{item.question}</strong>
+                    <i aria-hidden="true" />
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section contacts-section" id="contacts">
           <div className="shell">
             <div className="contact-pitbox">
               <div className="contact-pitbox-head" data-reveal>
-                <span>GARAGE CONTROL / 07</span>
+                <span>GARAGE CONTROL / 08</span>
                 <h2>Привезите автомобиль<br />в центр восстановления</h2>
               </div>
 
@@ -294,10 +313,12 @@ export default function Home() {
             <div><strong>ESTET AUTOPLUS</strong><small>BODY RESTORATION CENTER</small></div>
           </div>
           <nav>
-            <a href="#engineering">CENTER</a>
+            <a href="#estimate">CENTER</a>
             <a href="#cases">WORKS</a>
             <a href="#process">PROCESS</a>
             <a href="#services">SERVICES</a>
+            <a href="#team">TEAM</a>
+            <a href="#questions">QUESTIONS</a>
             <a href="#contacts">CONTACT</a>
           </nav>
           <div className="footer-contact">

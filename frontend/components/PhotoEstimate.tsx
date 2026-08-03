@@ -1,157 +1,222 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useRef, useState } from "react";
+import { useState } from "react";
+import type { ChangeEvent, MouseEvent, ReactNode } from "react";
 import { site } from "@/content/site";
 
 const MAX_FILES = 8;
-const API_ROOT = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+const TELEGRAM_URL = process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() ?? "";
+const VIBER_URL = process.env.NEXT_PUBLIC_VIBER_URL?.trim() ?? "";
 
-type SubmitState = "idle" | "sending" | "success" | "error";
-
-function UploadMark() {
+function PhotoIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" />
+      <path d="M4 7.5h3.2l1.3-2h7l1.3 2H20v11H4v-11Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
 
-export function PhotoEstimate() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
-  const [submitState, setSubmitState] = useState<SubmitState>("idle");
-  const [message, setMessage] = useState("");
+function TelegramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m3.8 11.3 15.9-6.2c.8-.3 1.5.2 1.2 1.5l-2.7 12.8c-.2.9-.8 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4l.3-4.3 7.9-7.1c.3-.3-.1-.5-.5-.2L7.7 13.8l-4.1-1.3c-.9-.3-.9-.9.2-1.2Z" fill="currentColor" />
+    </svg>
+  );
+}
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+function ViberIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3.5c5 0 8.5 3.2 8.5 7.6 0 2.9-1.6 5.4-4.2 6.7l.7 3-3.4-2.1c-.5.1-1 .1-1.6.1-5 0-8.5-3.2-8.5-7.7S7 3.5 12 3.5Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+      <path d="M9 7.9c.2-.2.5-.3.8-.1l1.2 1.6c.2.3.2.6 0 .8l-.6.6c.7 1.4 1.8 2.5 3.2 3.2l.6-.6c.2-.2.6-.2.8 0l1.6 1.2c.3.2.3.6.1.8l-.7.8c-.4.4-1 .6-1.5.4-3.7-1.1-6.6-4-7.7-7.7-.2-.6 0-1.2.4-1.5l.8-.7Z" fill="currentColor" />
+      <path d="M13.1 7.2c2 .3 3.5 1.8 3.8 3.8M13.2 9.2c.9.2 1.5.8 1.7 1.7" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
 
-    if (!files.length) {
-      setSubmitState("error");
-      setMessage("Добавьте хотя бы одну фотографию повреждения.");
-      fileRef.current?.focus();
-      return;
-    }
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7.2 4.5 9.7 8 8.2 9.7c1.3 2.7 3.4 4.8 6.1 6.1l1.7-1.5 3.5 2.5-.8 2.7c-.2.7-.9 1.1-1.6 1-7.1-1-12.6-6.5-13.6-13.6-.1-.7.3-1.4 1-1.6l2.7-.8Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-    setSubmitState("sending");
-    setMessage("Передаём данные в центр восстановления…");
+type MessengerLinkProps = {
+  href: string;
+  className: string;
+  label: string;
+  children: ReactNode;
+};
 
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    data.delete("photos");
-    files.forEach((file) => data.append("photos[]", file));
-    data.set("source", "website-premium-motorsport");
-    data.set("consent", "true");
-
-    try {
-      const response = await fetch(`${API_ROOT}/estimate`, {
-        method: "POST",
-        body: data
-      });
-      const payload = await response.json().catch(() => null) as { message?: string } | null;
-
-      if (!response.ok) {
-        throw new Error(payload?.message || "Сервер не принял заявку.");
-      }
-
-      setSubmitState("success");
-      setMessage(payload?.message || "Фотографии получены. Мы свяжемся с вами для уточнения деталей.");
-      formRef.current?.reset();
-      setFiles([]);
-    } catch (error) {
-      setSubmitState("error");
-      setMessage(error instanceof Error ? error.message : "Не удалось отправить заявку. Позвоните нам напрямую.");
-    }
+function MessengerLink({ href, className, label, children }: MessengerLinkProps) {
+  function preventMissingLink(event: MouseEvent<HTMLAnchorElement>) {
+    if (!href) event.preventDefault();
   }
 
   return (
-    <div className="estimate-module">
-      <div className="estimate-visual" data-reveal>
-        <div className="estimate-visual-head">
-          <span>REMOTE DIAGNOSTICS</span>
-          <b>PHOTO INTAKE / 01</b>
+    <a
+      className={`booking-cta ${className}${href ? "" : " is-disabled"}`}
+      href={href || "#"}
+      target={href ? "_blank" : undefined}
+      rel={href ? "noreferrer" : undefined}
+      aria-label={label}
+      aria-disabled={!href}
+      tabIndex={href ? 0 : -1}
+      title={href ? undefined : "Добавьте ссылку в переменные окружения проекта"}
+      onClick={preventMissingLink}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function PhotoEstimate() {
+  const [files, setFiles] = useState<File[]>([]);
+  const [fileStatus, setFileStatus] = useState("");
+
+  async function handleFilesChange(event: ChangeEvent<HTMLInputElement>) {
+    const selectedFiles = Array.from(event.currentTarget.files ?? []).slice(0, MAX_FILES);
+    setFiles(selectedFiles);
+
+    if (!selectedFiles.length) {
+      setFileStatus("");
+      return;
+    }
+
+    const shareData = {
+      files: selectedFiles,
+      title: "Фото повреждения автомобиля",
+      text: "Фото для предварительной оценки в ESTET AUTOPLUS"
+    };
+
+    if (typeof navigator !== "undefined" && navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+      try {
+        await navigator.share(shareData);
+        setFileStatus("Фотографии переданы в выбранное приложение.");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          setFileStatus("Отправка отменена. Можно выбрать Telegram или Viber.");
+          return;
+        }
+      }
+    }
+
+    setFileStatus("Фотографии выбраны. Отправьте их через Telegram или Viber.");
+  }
+
+  return (
+    <div className="booking-module" data-reveal>
+      <div className="booking-copy">
+        <div className="booking-meta">
+          <span>BOOK SERVICE</span>
+          <b>REMOTE DIAGNOSTICS / 01</b>
         </div>
-        <div className="estimate-image-stack">
-          <figure className="estimate-image estimate-image-main">
-            <Image src={site.cases[1].before} alt="Повреждение автомобиля для предварительной оценки" fill sizes="(max-width: 900px) 100vw, 42vw" />
-            <figcaption>INPUT FRAME / DAMAGE VIEW</figcaption>
-          </figure>
-          <figure className="estimate-image estimate-image-detail">
-            <Image src={site.cases[3].before} alt="Крупный план повреждения кузовной панели" fill sizes="180px" />
-            <figcaption>DETAIL 02</figcaption>
-          </figure>
+
+        <h2>
+          Отправьте фото повреждения — <em>подготовим</em> к осмотру
+        </h2>
+
+        <p className="booking-lead">
+          Специалист предварительно определит возможный сценарий восстановления и пригласит автомобиль в сервис для очной дефектовки.
+        </p>
+
+        <div className="booking-cta-row" aria-label="Способы отправить фотографии">
+          <div className="booking-photo-action">
+            <input
+              id="damage-photos"
+              name="photos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+              multiple
+              onChange={handleFilesChange}
+            />
+            <label className="booking-cta booking-cta-primary" htmlFor="damage-photos">
+              <PhotoIcon />
+              <span>{files.length ? `Выбрано: ${files.length}` : "Отправить фото"}</span>
+            </label>
+          </div>
+
+          <MessengerLink href={TELEGRAM_URL} className="booking-cta-telegram" label="Открыть Telegram">
+            <TelegramIcon />
+            <span>В Telegram</span>
+          </MessengerLink>
+
+          <MessengerLink href={VIBER_URL} className="booking-cta-viber" label="Открыть Viber">
+            <ViberIcon />
+            <span>В Viber</span>
+          </MessengerLink>
         </div>
-        <div className="estimate-instructions">
-          <span>01 Общий вид</span>
-          <span>02 Крупный план</span>
-          <span>03 Несколько ракурсов</span>
+
+        {fileStatus && (
+          <p className="booking-file-note" role="status" aria-live="polite">
+            {fileStatus}
+          </p>
+        )}
+
+        <div className="booking-direct">
+          <PhoneIcon />
+          <span>Нужна консультация? Позвоните нам</span>
+          <a href={site.phone.href}>{site.phone.label}</a>
+          <small>{site.hours}</small>
         </div>
       </div>
 
-      <form className="estimate-form" ref={formRef} onSubmit={handleSubmit} data-reveal>
-        <div className="section-label">
-          <span>BOOK SERVICE</span>
-          <i>GARAGE 01</i>
+      <div className="booking-phone-stage" aria-label="Пример консультации по фотографиям">
+        <div className="booking-phone">
+          <div className="booking-phone-screen">
+            <div className="phone-statusbar">
+              <b>13:04</b>
+              <span>● ● ●</span>
+            </div>
+
+            <header className="phone-chat-head">
+              <button type="button" tabIndex={-1} aria-hidden="true">‹</button>
+              <div>
+                <strong>ESTET AUTOPLUS</strong>
+                <small>центр восстановления</small>
+              </div>
+              <span>EA+</span>
+            </header>
+
+            <div className="phone-chat-day">Сегодня</div>
+
+            <div className="phone-chat" role="log" aria-label="Переписка с клиентом">
+              <article className="phone-message is-client">
+                <figure>
+                  <Image src={site.cases[3].before} alt="Повреждённое переднее крыло автомобиля" fill sizes="280px" />
+                </figure>
+                <p>Здравствуйте. На парковке задели передний бампер и правое крыло. Фара целая, детали держатся на месте. Прикладываю фото. Можно предварительно оценить ремонт?</p>
+                <time>12:46</time>
+              </article>
+
+              <article className="phone-message is-service">
+                <p>Добрый день. Фото получили, спасибо. Для предварительной оценки информации достаточно.</p>
+                <time>12:48 ✓✓</time>
+              </article>
+
+              <article className="phone-message is-service">
+                <p>Оптимальный сценарий — сохранить заводские детали: восстановить форму крыла, отремонтировать бампер и крепления, затем подготовить и окрасить повреждённые элементы.</p>
+                <time>12:49 ✓✓</time>
+              </article>
+
+              <article className="phone-message is-service">
+                <p>Чтобы точно определить объём работ, приглашаем вас на осмотр автомобиля в нашем сервисе. Когда вам будет удобно приехать?</p>
+                <time>12:50 ✓✓</time>
+              </article>
+            </div>
+
+            <div className="phone-chat-input" aria-hidden="true">
+              <span>＋</span>
+              <p>Сообщение</p>
+              <b>↗</b>
+            </div>
+          </div>
         </div>
-        <h2>Отправьте фото повреждения</h2>
-        <p className="estimate-lead">Получим исходные данные, определим возможный сценарий ремонта и согласуем осмотр. Финальная стоимость подтверждается после дефектовки.</p>
-
-        <label className="field">
-          <span>Контакт для связи *</span>
-          <input name="contact" type="text" required maxLength={120} placeholder="Телефон или мессенджер" autoComplete="tel" />
-        </label>
-
-        <label className="field">
-          <span>Автомобиль</span>
-          <input name="vehicle" type="text" maxLength={160} placeholder="Марка, модель, год" autoComplete="off" />
-        </label>
-
-        <label className="field field-textarea">
-          <span>Что произошло</span>
-          <textarea name="comment" maxLength={2000} rows={4} placeholder="Кратко опишите повреждение и удобное время для связи" />
-        </label>
-
-        <div className="upload-zone">
-          <input
-            ref={fileRef}
-            id="damage-photos"
-            name="photos"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-            multiple
-            required
-            onChange={(event) => setFiles(Array.from(event.currentTarget.files ?? []).slice(0, MAX_FILES))}
-          />
-          <label htmlFor="damage-photos">
-            <UploadMark />
-            <span>
-              <strong>{files.length ? `${files.length} фото выбрано` : "Добавить фотографии"}</strong>
-              <small>JPG, PNG, WebP, HEIC · до {MAX_FILES} файлов</small>
-            </span>
-            <b>SELECT</b>
-          </label>
-        </div>
-
-        <label className="consent-field">
-          <input name="consent" type="checkbox" required value="true" />
-          <span>Согласен на обработку контактных данных для ответа на обращение.</span>
-        </label>
-        <input className="honeypot" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-
-        <button className="button button-primary estimate-submit" type="submit" disabled={submitState === "sending"}>
-          {submitState === "sending" ? "Передаём данные…" : "Отправить в GARAGE 01"}
-        </button>
-
-        {message && (
-          <p className={`estimate-status is-${submitState}`} role="status" aria-live="polite">{message}</p>
-        )}
-
-        <div className="estimate-direct">
-          <span>DIRECT CONTACT</span>
-          <a href={site.phone.href}>{site.phone.label}</a>
-        </div>
-      </form>
+      </div>
     </div>
   );
 }

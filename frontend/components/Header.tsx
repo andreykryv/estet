@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 const navigation = [
-  ["Почему мы", "#engineering"],
   ["До / после", "#cases"],
   ["Процесс", "#process"],
   ["Услуги", "#services"],
+  ["Команда", "#team"],
+  ["Вопросы", "#questions"],
   ["Контакты", "#contacts"]
 ] as const;
 
