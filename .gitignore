@@ -1,0 +1,15 @@
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Backend
+backend/.env
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+
+# Local infrastructure
+.env
+.DS_Store
+*.log
