@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { HeroBeforeAfter } from "@/components/HeroBeforeAfter";
-import { BeforeAfter } from "@/components/BeforeAfter";
 import { CasesGallery } from "@/components/CasesGallery";
 import { PhotoEstimate } from "@/components/PhotoEstimate";
 import { MobileCTA } from "@/components/MobileCTA";
 import { MotionController } from "@/components/MotionController";
 import { site } from "@/content/site";
+import { ProcessIcon } from "@/components/icons";
 
 function Arrow() {
   return (
@@ -18,47 +18,55 @@ function Arrow() {
 
 const trustItems = [
   {
-    code: "EXPERTISE",
+    code: "ЭКСПЕРТИЗА",
     value: "КУЗОВНОЙ ПРОФИЛЬ",
     text: "Основная специализация центра — кузовной ремонт, покраска и восстановление автомобилей после ДТП."
   },
   {
-    code: "EQUIPMENT",
+    code: "ОСНАЩЕНИЕ",
     value: "КУЗОВНЫЕ СИСТЕМЫ",
     text: "В перечень работ входят сварочные операции, замена, восстановление и точная подгонка кузовных элементов."
   },
   {
-    code: "WARRANTY",
+    code: "ГАРАНТИЯ",
     value: "УСЛОВИЯ ПО ЗАКАЗУ",
     text: "Объём работ, сроки и применимые гарантийные условия фиксируются для конкретного автомобиля."
   },
   {
-    code: "QUALITY",
-    value: "FINAL INSPECTION",
+    code: "КАЧЕСТВО",
+    value: "ИТОГОВАЯ ПРОВЕРКА",
     text: "Автомобиль проходит итоговую проверку сборки, сопряжений и качества покрытия перед передачей владельцу."
   }
 ] as const;
 
 const teamRoles = [
   {
-    code: "INTAKE",
+    code: "ПРИЁМКА",
     title: "Мастер-приёмщик",
+    image: "/images/team/specialist-1.webp",
+    alt: "Заглушка фотографии мастера-приёмщика",
     text: "Фиксирует задачу, осматривает автомобиль и переводит повреждение в понятный план дефектовки."
   },
   {
-    code: "BODY",
+    code: "ДЕФЕКТОВКА",
+    title: "Специалист по дефектовке",
+    image: "/images/team/specialist-2.webp",
+    alt: "Заглушка фотографии специалиста по дефектовке",
+    text: "Проверяет скрытые зоны, измеряет повреждения и формирует точный перечень операций и деталей."
+  },
+  {
+    code: "КУЗОВ",
     title: "Кузовной мастер",
+    image: "/images/team/specialist-3.webp",
+    alt: "Заглушка фотографии кузовного мастера",
     text: "Восстанавливает геометрию и форму деталей, контролируя сопряжения, точки крепления и зазоры."
   },
   {
-    code: "PAINT",
+    code: "ПОКРАСКА",
     title: "Маляр-колорист",
+    image: "/images/team/specialist-4.webp",
+    alt: "Заглушка фотографии маляра-колориста",
     text: "Готовит поверхность, подбирает оттенок и формирует равномерное лакокрасочное покрытие."
-  },
-  {
-    code: "ASSEMBLY / QC",
-    title: "Сборка и контроль",
-    text: "Возвращает автомобиль в комплектное состояние и проводит финальную проверку результата."
   }
 ] as const;
 
@@ -120,12 +128,12 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading split-heading" data-reveal>
               <div>
-                <span className="section-kicker">RESTORATION ARCHIVE / 02</span>
+                <span className="section-kicker">АРХИВ ВОССТАНОВЛЕНИЙ / 01</span>
                 <h2>До — повреждение.<br />После — целостный автомобиль.</h2>
               </div>
               <div className="heading-aside">
                 <p>Сравнение двух состояний показывает результат точнее обещаний. Перемещайте линию на главном кейсе.</p>
-                <a href="#gallery">OPEN TEAM CATALOG <Arrow /></a>
+                <a href="#cases-catalog">ОТКРЫТЬ КАТАЛОГ РАБОТ <Arrow /></a>
               </div>
             </div>
 
@@ -139,7 +147,7 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading split-heading" data-reveal>
               <div>
-                <span className="section-kicker">SERVICE SYSTEMS / 04</span>
+                <span className="section-kicker">СИСТЕМЫ РЕМОНТА / 02</span>
                 <h2>Полный цикл кузовного восстановления</h2>
               </div>
               <div className="heading-aside">
@@ -159,7 +167,7 @@ export default function Home() {
                     <div className="service-card-copy">
                       <h3>{service.title}</h3>
                       <p>{service.text}</p>
-                      <span>BOOK SERVICE <Arrow /></span>
+                      <span>ЗАПИСАТЬСЯ НА РЕМОНТ <Arrow /></span>
                     </div>
                   </a>
                 </article>
@@ -172,9 +180,8 @@ export default function Home() {
 <section className="section process-section" id="process">
           <div className="shell">
             <div className="section-heading process-heading" data-reveal>
-              <span className="section-kicker">RESTORATION SEQUENCE / 03</span>
+              <span className="section-kicker">ЭТАПЫ ВОССТАНОВЛЕНИЯ / 03</span>
               <h2>Пять контрольных точек</h2>
-              <p>Каждый этап завершает понятный технический результат, прежде чем автомобиль переходит дальше.</p>
             </div>
 
             <ol className="process-track">
@@ -182,7 +189,10 @@ export default function Home() {
                 <li key={step.code} data-reveal>
                   <div className="process-node"><span>{String(index + 1).padStart(2, "0")}</span></div>
                   <div className="process-card">
-                    <i>{step.code}</i>
+                    <div className="process-card-top">
+                      <i>{step.code}</i>
+                      <ProcessIcon className="process-card-icon" step={index + 1} />
+                    </div>
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
                   </div>
@@ -202,13 +212,22 @@ export default function Home() {
 
         <section className="section team-section" id="team">
           <div className="shell">
-            <h2 className="simple-block-title" data-reveal>Команда</h2>
+            <div className="simple-block-heading" data-reveal>
+              <span className="section-kicker">КОМАНДА ЦЕНТРА / 05</span>
+              <h2 className="simple-block-title">Команда</h2>
+            </div>
 
             <div className="team-cards">
               {teamRoles.map((role) => (
                 <article key={role.code} data-reveal>
-                  <h3>{role.title}</h3>
-                  <p>{role.text}</p>
+                  <figure className="team-photo">
+                    <Image src={role.image} alt={role.alt} fill sizes="(max-width: 760px) 100vw, 25vw" />
+                    <figcaption>{role.code}</figcaption>
+                  </figure>
+                  <div className="team-card-copy">
+                    <h3>{role.title}</h3>
+                    <p>{role.text}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -219,11 +238,11 @@ export default function Home() {
           <div className="shell">
             <div className="trust-top" data-reveal>
               <div>
-                <span className="section-kicker">TRUST DATA / 06</span>
+                <span className="section-kicker">КОНТРОЛЬ КАЧЕСТВА / 06</span>
                 <h2>Контроль вместо громких обещаний</h2>
               </div>
               <a className="rating-panel" href={site.yandexMapsUrl} target="_blank" rel="noreferrer">
-                <span>YANDEX MAPS</span>
+                <span>ЯНДЕКС КАРТЫ</span>
                 <strong>{site.rating.value}</strong>
                 <p>{site.rating.ratings} · {site.rating.reviews}</p>
                 <small>{site.snapshotLabel}</small>
@@ -244,7 +263,10 @@ export default function Home() {
 
         <section className="section questions-section" id="questions">
           <div className="shell">
-            <h2 className="simple-block-title questions-title" data-reveal>Вопросы</h2>
+            <div className="simple-block-heading" data-reveal>
+              <span className="section-kicker">ЧАСТЫЕ ВОПРОСЫ / 07</span>
+              <h2 className="simple-block-title questions-title">Вопросы</h2>
+            </div>
 
             <div className="questions-list">
               {questions.map((item) => (
@@ -264,29 +286,8 @@ export default function Home() {
           <div className="shell">
             <div className="contact-pitbox">
               <div className="contact-pitbox-head" data-reveal>
-                <span>GARAGE CONTROL / 08</span>
-                <h2>Привезите автомобиль<br />в центр восстановления</h2>
-              </div>
-
-              <div className="contact-pitbox-grid">
-                <article data-reveal>
-                  <span>GARAGE LOCATION</span>
-                  <h3>{site.address}</h3>
-                  <p>{site.hours}</p>
-                  <a href={site.yandexMapsUrl} target="_blank" rel="noreferrer">Построить маршрут <Arrow /></a>
-                </article>
-                <article data-reveal>
-                  <span>CONTACT</span>
-                  <h3><a href={site.phone.href}>{site.phone.label}</a></h3>
-                  <p>Позвоните перед визитом, чтобы согласовать время осмотра автомобиля.</p>
-                  <a href={site.phone.href}>Позвонить в GARAGE 01 <Arrow /></a>
-                </article>
-                <article className="contact-book" data-reveal>
-                  <span>BOOK SERVICE</span>
-                  <h3>Начните с фотографий повреждения</h3>
-                  <p>Общий вид, крупный план и несколько ракурсов помогут определить следующий шаг.</p>
-                  <a className="button button-primary" href="#estimate">Отправить фото <Arrow /></a>
-                </article>
+                <span>КОНТАКТЫ ЦЕНТРА / 08</span>
+                <h2>Привезите автомобиль в центр восстановления</h2>
               </div>
 
               <div className="contact-map" data-reveal>
@@ -297,9 +298,36 @@ export default function Home() {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
                 <div className="contact-map-label">
-                  <span>53.88 N / 27.43 E</span>
-                  <strong>GARAGE 01 — MINSK</strong>
+                  <span>53,88° с. ш. / 27,43° в. д.</span>
+                  <strong>ЦЕНТР 01 — МИНСК</strong>
                 </div>
+              </div>
+
+              <div className="contact-pitbox-grid">
+                <article className="contact-location" data-reveal>
+                  <div className="contact-card-head">
+                    <span>01 / АДРЕС</span>
+                    <small>{site.hours}</small>
+                  </div>
+                  <h3>{site.address}</h3>
+                  <a href={site.yandexMapsUrl} target="_blank" rel="noreferrer">Построить маршрут <Arrow /></a>
+                </article>
+                <article className="contact-phone" data-reveal>
+                  <div className="contact-card-head">
+                    <span>02 / ТЕЛЕФОН</span>
+                    <small>Звонок перед визитом</small>
+                  </div>
+                  <h3><a href={site.phone.href}>{site.phone.label}</a></h3>
+                  <a href={site.phone.href}>Позвонить в центр <Arrow /></a>
+                </article>
+                <article className="contact-book" data-reveal>
+                  <div className="contact-card-head">
+                    <span>03 / ЗАПИСЬ НА РЕМОНТ</span>
+                    <small>Предварительная оценка</small>
+                  </div>
+                  <h3>Начните с фотографий повреждения</h3>
+                  <a className="button button-primary" href="#estimate">Отправить фото <Arrow /></a>
+                </article>
               </div>
             </div>
           </div>
@@ -310,16 +338,17 @@ export default function Home() {
         <div className="shell footer-grid">
           <div className="footer-brand">
             <span className="brand-mark" aria-hidden="true"><i /><b>EA+</b></span>
-            <div><strong>ESTET AUTOPLUS</strong><small>BODY RESTORATION CENTER</small></div>
+            <div><strong>ESTET AUTOPLUS</strong><small>ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА</small></div>
           </div>
           <nav>
-            <a href="#estimate">CENTER</a>
-            <a href="#cases">WORKS</a>
-            <a href="#process">PROCESS</a>
-            <a href="#services">SERVICES</a>
-            <a href="#team">TEAM</a>
-            <a href="#questions">QUESTIONS</a>
-            <a href="#contacts">CONTACT</a>
+            <a href="#cases">До / после</a>
+            <a href="#services">Услуги</a>
+            <a href="#process">Процесс</a>
+            <a href="#estimate">Оценка</a>
+            <a href="#team">Команда</a>
+            <a href="#trust">Контроль</a>
+            <a href="#questions">Вопросы</a>
+            <a href="#contacts">Контакты</a>
           </nav>
           <div className="footer-contact">
             <a href={site.phone.href}>{site.phone.label}</a>

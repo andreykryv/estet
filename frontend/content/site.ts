@@ -1,7 +1,7 @@
 export const site = {
   brand: "ESTET AUTOPLUS",
   legalName: "ООО «ЭстетАвтоПлюс»",
-  descriptor: "BODY RESTORATION CENTER",
+  descriptor: "ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА",
   city: "Минск",
   address: "Минск, ул. Максима Горецкого, 95, корп. 3",
   streetAddress: "ул. Максима Горецкого, 95, корп. 3",
@@ -19,125 +19,93 @@ export const site = {
   },
   services: [
     {
-      code: "BODY REPAIR",
+      code: "КУЗОВНОЙ РЕМОНТ",
       title: "Кузовной ремонт",
       text: "Восстановление деталей и силовой структуры кузова после ударов различной сложности.",
-      image: "/images/cases/tesla-model-x-front-before.webp",
-      alt: "Автомобиль с серьёзным повреждением перед кузовным ремонтом"
+      image: "/images/editorial/body-welding.webp",
+      alt: "Кузовной мастер выполняет сварочные работы в ремонтной зоне"
     },
     {
-      code: "DENT SYSTEM",
+      code: "УДАЛЕНИЕ ВМЯТИН",
       title: "Удаление вмятин",
       text: "Рихтовка и восстановление формы панели с подбором метода под характер повреждения.",
-      image: "/images/cases/land-rover-discovery-front-before.webp",
-      alt: "Повреждённое крыло автомобиля перед удалением вмятины"
+      image: "/images/editorial/bumper-repair.webp",
+      alt: "Специалисты восстанавливают и подготавливают повреждённый бампер"
     },
     {
-      code: "PAINT SYSTEM",
+      code: "ПОКРАСКА",
       title: "Покраска",
       text: "Подготовка поверхности, подбор оттенка и восстановление равномерного лакокрасочного покрытия.",
-      image: "/images/cases/tesla-model-y-red-after.webp",
-      alt: "Автомобиль после профессиональной покраски"
+      image: "/images/editorial/paint-spray.webp",
+      alt: "Маляр наносит покрытие на кузовной элемент в защитной экипировке"
     },
     {
-      code: "CRASH RECOVERY",
+      code: "РЕМОНТ ПОСЛЕ ДТП",
       title: "Ремонт после ДТП",
       text: "Дефектовка, восстановление геометрии, замена повреждённых элементов, сборка и контроль результата.",
-      image: "/images/cases/bmw-x5-front-before.webp",
-      alt: "Автомобиль после ДТП перед комплексным восстановлением"
+      image: "/images/editorial/collision-workshop.webp",
+      alt: "Автомобиль в рабочей зоне кузовного сервиса"
     }
   ],
   process: [
     {
-      code: "SCAN 01",
+      code: "ДИАГНОСТИКА",
       title: "Диагностика",
       text: "Фиксируем видимые повреждения и определяем, какие зоны требуют разборки и инструментальной проверки."
     },
     {
-      code: "STRIP 02",
+      code: "РАЗБОР",
       title: "Разбор автомобиля",
       text: "Снимаем повреждённые элементы, открываем скрытые зоны и формируем фактический объём работ."
     },
     {
-      code: "FRAME 03",
+      code: "ГЕОМЕТРИЯ",
       title: "Восстановление геометрии",
       text: "Возвращаем форму и взаимное положение кузовных элементов, контролируем сопряжения и зазоры."
     },
     {
-      code: "PAINT 04",
+      code: "ПОКРАСКА",
       title: "Покраска",
       text: "Готовим поверхность, подбираем цвет, наносим покрытие и доводим фактуру до равномерного результата."
     },
     {
-      code: "QC 05",
+      code: "КОНТРОЛЬ",
       title: "Контроль качества",
       text: "Проверяем сборку, геометрию, зазоры, поверхность и комплектность перед выдачей автомобиля."
     }
   ],
   cases: [
     {
-      id: "tesla-model-x-front",
-      title: "Tesla Model X",
-      area: "FRONT STRUCTURE / FULL RECOVERY",
-      summary: "Комплексное восстановление передней части кузова после тяжёлого повреждения.",
-      before: "/images/cases/tesla-model-x-front-before.webp",
-      after: "/images/cases/tesla-model-x-front-after.webp"
+      id: "mercedes-s350d-rear",
+      title: "Mercedes-Benz S 350 d",
+      area: "ЗАДНИЙ БАМПЕР / ЛОКАЛЬНОЕ ВОССТАНОВЛЕНИЕ",
+      summary: "Восстановление заднего бампера и прилегающей зоны с подготовкой и окраской покрытия.",
+      before: "/images/cases/mercedes-s350d-before.webp",
+      after: "/images/cases/mercedes-s350d-after.webp"
     },
     {
-      id: "bmw-x5-front",
-      title: "BMW X5",
-      area: "FRONT LEFT / PANEL ALIGNMENT",
-      summary: "Восстановление передней левой части, подгонка элементов и финишная окраска.",
-      before: "/images/cases/bmw-x5-front-before.webp",
-      after: "/images/cases/bmw-x5-front-after.webp"
+      id: "jaguar-fpace-side",
+      title: "Jaguar F-Pace",
+      area: "ЗАДНЯЯ ДВЕРЬ / ВОССТАНОВЛЕНИЕ ФОРМЫ",
+      summary: "Исправление глубокой деформации боковой панели и восстановление однородного покрытия.",
+      before: "/images/cases/jaguar-fpace-before.webp",
+      after: "/images/cases/jaguar-fpace-after.webp"
     },
     {
-      id: "bmw-i3-body",
-      title: "BMW i3",
-      area: "BODY SHELL / REASSEMBLY",
-      summary: "Кузовная сборка, восстановление повреждённых элементов и итоговая окраска.",
-      before: "/images/cases/bmw-i3-body-before.webp",
-      after: "/images/cases/bmw-i3-body-after.webp"
+      id: "citroen-c4-side",
+      title: "Citroën C4",
+      area: "БОКОВИНА / УДАЛЕНИЕ ЦАРАПИН И ОКРАСКА",
+      summary: "Ремонт повреждения на двери и пороге с восстановлением геометрии и лакокрасочного слоя.",
+      before: "/images/cases/citroen-c4-before.webp",
+      after: "/images/cases/citroen-c4-after.webp"
     },
     {
-      id: "land-rover-discovery-front",
-      title: "Land Rover Discovery Sport",
-      area: "FRONT FENDER / LOCAL REPAIR",
-      summary: "Локальное восстановление повреждённой панели с подбором оттенка покрытия.",
-      before: "/images/cases/land-rover-discovery-front-before.webp",
-      after: "/images/cases/land-rover-discovery-front-after.webp"
-    },
-    {
-      id: "tesla-model-y-red",
-      title: "Tesla Model Y",
-      area: "FRONT END / PANEL REPLACEMENT",
-      summary: "Восстановление передней части автомобиля с заменой повреждённых элементов.",
-      before: "/images/cases/tesla-model-y-red-before.webp",
-      after: "/images/cases/tesla-model-y-red-after.webp"
-    },
-    {
-      id: "tesla-model-3-black-front",
-      title: "Tesla Model 3",
-      area: "BUMPER + FENDER / BLACK",
-      summary: "Ремонт и окраска передней части с восстановлением сопряжений деталей.",
-      before: "/images/cases/tesla-model-3-black-front-before.webp",
-      after: "/images/cases/tesla-model-3-black-front-after.webp"
-    },
-    {
-      id: "ford-mustang-body",
-      title: "Ford Mustang",
-      area: "BODY BUILD / FULL PAINT",
-      summary: "Кузовная сборка, восстановление панелей и полная окраска автомобиля.",
-      before: "/images/cases/ford-mustang-body-before.webp",
-      after: "/images/cases/ford-mustang-body-after.webp"
-    },
-    {
-      id: "land-rover-discovery-rear",
-      title: "Land Rover Discovery Sport",
-      area: "REAR BODY / STRUCTURE",
-      summary: "Восстановление задней части кузова, сборка и контроль зазоров.",
-      before: "/images/cases/land-rover-discovery-rear-before.webp",
-      after: "/images/cases/land-rover-discovery-rear-after.webp"
+      id: "porsche-panamera-paint",
+      title: "Porsche Panamera",
+      area: "БОКОВЫЕ ПАНЕЛИ / ПОДГОТОВКА И ОКРАСКА",
+      summary: "Подготовка ремонтных зон и финишное восстановление покрытия боковых панелей автомобиля.",
+      before: "/images/cases/porsche-panamera-before.webp",
+      after: "/images/cases/porsche-panamera-after.webp"
     }
   ]
 } as const;

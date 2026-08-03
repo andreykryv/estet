@@ -37,22 +37,22 @@ export function CasesGallery({ cases }: CasesGalleryProps) {
 
   return (
     <>
-      <div className="case-catalog">
+      <div className="case-catalog" id="cases-catalog">
         {visibleCases.map((item, index) => (
           <article className="case-card" key={item.id} data-reveal>
             <button type="button" className="case-card-button" onClick={() => setSelectedCase(item)} aria-label={`Открыть кейс ${item.title}`}>
               <div className="case-card-images">
                 <figure>
                   <Image src={item.before} alt={`${item.title} до восстановления`} fill priority={index === 0} sizes="(max-width: 760px) 50vw, 25vw" />
-                  <figcaption>BEFORE</figcaption>
+                  <figcaption>ДО</figcaption>
                 </figure>
                 <figure>
                   <Image src={item.after} alt={`${item.title} после восстановления`} fill priority={index === 0} sizes="(max-width: 760px) 50vw, 25vw" />
-                  <figcaption>AFTER</figcaption>
+                  <figcaption>ПОСЛЕ</figcaption>
                 </figure>
               </div>
               <div className="case-card-copy">
-                <span>CASE {String(index + 1).padStart(2, "0")}</span>
+                <span>РАБОТА {String(index + 1).padStart(2, "0")}</span>
                 <h3>{item.title}</h3>
                 <p>{item.area}</p>
                 <i aria-hidden="true">↗</i>
@@ -86,7 +86,7 @@ export function CasesGallery({ cases }: CasesGalleryProps) {
           <div className="case-dialog-panel">
             <button className="case-dialog-close" type="button" aria-label="Закрыть" onClick={closeDialog}>×</button>
             <header>
-              <span>RESTORATION REPORT</span>
+              <span>ОТЧЁТ О ВОССТАНОВЛЕНИИ</span>
               <h3>{selectedCase.title}</h3>
               <p>{selectedCase.area}</p>
               <strong>{selectedCase.summary}</strong>
@@ -94,11 +94,11 @@ export function CasesGallery({ cases }: CasesGalleryProps) {
             <div className="case-dialog-grid">
               <figure>
                 <Image src={selectedCase.before} alt={`${selectedCase.title} до восстановления`} fill sizes="(max-width: 760px) 92vw, 45vw" />
-                <figcaption><span>01</span> BEFORE</figcaption>
+                <figcaption><span>01</span> ДО</figcaption>
               </figure>
               <figure>
                 <Image src={selectedCase.after} alt={`${selectedCase.title} после восстановления`} fill sizes="(max-width: 760px) 92vw, 45vw" />
-                <figcaption><span>02</span> AFTER</figcaption>
+                <figcaption><span>02</span> ПОСЛЕ</figcaption>
               </figure>
             </div>
           </div>

@@ -135,25 +135,23 @@ export function ProcessIcon({ step, ...props }: SVGProps<SVGSVGElement> & { step
 
       {step === 3 && (
         <>
-          <g transform="translate(14 6) rotate(-9 50 42)">
-            <rect x="20" y="12" width="61" height="68" rx="6" fill="var(--process-icon-dark)" stroke="var(--process-icon-edge)" strokeWidth="1.1" />
-            <rect x="25" y="17" width="51" height="58" rx="4" fill={`url(#${id}-paper)`} />
-            <rect x="31" y="25" width="25" height="5" rx="2.5" fill="var(--process-icon-deep)" opacity=".72" />
-            <rect x="31" y="37" width="37" height="2.8" rx="1.4" fill="var(--process-icon-mid)" />
-            <rect x="31" y="45" width="31" height="2.8" rx="1.4" fill="var(--process-icon-mid)" opacity=".58" />
-            <rect x="31" y="53" width="35" height="2.8" rx="1.4" fill="var(--process-icon-mid)" opacity=".58" />
-            <rect x="31" y="64" width="17" height="5" rx="2.5" fill="var(--process-icon-deep)" opacity=".82" />
+          <g transform="translate(10 13)">
+            <path d="M18 58 27 39c1.7-3.5 5.2-5.8 9.1-5.8h42.6c4.1 0 7.8 1.7 10.4 4.9l10.7 13.4 11.2 4.8v13.2H14V61l4-3Z" fill={`url(#${id}-metal)`} stroke="var(--process-icon-edge)" strokeWidth="1.2" strokeLinejoin="round" />
+            <path d="m36 34 10-15h29l12 16" fill={`url(#${id}-glass)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" />
+            <circle cx="36" cy="69" r="8.5" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
+            <circle cx="89" cy="69" r="8.5" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
           </g>
-          <g transform="translate(64 18) rotate(7 24 31)">
-            <rect x="0" y="0" width="48" height="62" rx="6" fill={`url(#${id}-paper)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" />
-            <path d="M0 14h48" fill="none" stroke="var(--process-icon-mid)" strokeWidth="1.2" />
-            <rect x="8" y="6" width="5" height="10" rx="2.5" fill="var(--process-icon-dark)" />
-            <rect x="35" y="6" width="5" height="10" rx="2.5" fill="var(--process-icon-dark)" />
-            <text x="24" y="39" textAnchor="middle" fill="var(--process-icon-deep)" fontSize="18" fontWeight="800" fontFamily="Arial, sans-serif">₽</text>
-            <rect x="9" y="47" width="30" height="3" rx="1.5" fill="var(--process-icon-mid)" />
-            <rect x="14" y="54" width="20" height="3" rx="1.5" fill="var(--process-icon-mid)" opacity=".55" />
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 16v68M115 16v68M17 22h98" stroke="var(--process-icon-light)" strokeWidth="3" />
+            <path d="M27 22v12M105 22v12" stroke="var(--process-icon-mid)" strokeWidth="2" />
+            <path d="M25 46h82M31 41v10M101 41v10" stroke="var(--process-icon-light)" strokeOpacity=".76" strokeWidth="1.5" strokeDasharray="4 3" />
+            <path d="M41 52 57 36M74 36l18 18" stroke="var(--process-icon-light)" strokeOpacity=".55" strokeWidth="1.4" />
+            <path d="m24 84 7-8M108 84l-7-8" stroke="var(--process-icon-mid)" strokeWidth="2" />
           </g>
-          <path d="M104 20h10M109 15v10" fill="none" stroke="var(--process-icon-light)" strokeWidth="1.5" strokeLinecap="round" opacity=".75" />
+          <g transform="translate(47 3)">
+            <rect x="0" y="0" width="38" height="18" rx="4" fill={`url(#${id}-paper)`} stroke="var(--process-icon-edge)" />
+            <path d="M8 9h22M19 4v10" stroke="var(--process-icon-deep)" strokeWidth="1.2" strokeLinecap="round" />
+          </g>
         </>
       )}
 

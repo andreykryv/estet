@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 const navigation = [
-  ["До / после", "#cases"],
-  ["Процесс", "#process"],
-  ["Услуги", "#services"],
-  ["Команда", "#team"],
-  ["Вопросы", "#questions"],
-  ["Контакты", "#contacts"]
+  ["01", "До / после", "#cases"],
+  ["02", "Услуги", "#services"],
+  ["03", "Процесс", "#process"],
+  ["04", "Оценка", "#estimate"],
+  ["05", "Команда", "#team"],
+  ["06", "Контроль", "#trust"],
+  ["07", "Вопросы", "#questions"],
+  ["08", "Контакты", "#contacts"]
 ] as const;
 
 function Mark() {
@@ -51,14 +53,14 @@ export function Header() {
           <Mark />
           <span className="site-brand-copy">
             <strong>ESTET AUTOPLUS</strong>
-            <small>BODY RESTORATION CENTER</small>
+            <small>ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА</small>
           </span>
         </a>
 
         <nav className="desktop-nav" aria-label="Основная навигация">
-          {navigation.map(([label, href], index) => (
+          {navigation.map(([number, label, href]) => (
             <a href={href} key={href}>
-              <span>0{index + 1}</span>
+              <span>{number}</span>
               {label}
             </a>
           ))}
@@ -66,7 +68,7 @@ export function Header() {
 
         <div className="header-actions">
           <a className="header-phone" href={site.phone.href}>{site.phone.label}</a>
-          <a className="header-book" href="#estimate">BOOK SERVICE</a>
+          <a className="header-book" href="#estimate">ЗАПИСАТЬСЯ</a>
           <button
             className="menu-trigger"
             type="button"
@@ -89,16 +91,16 @@ export function Header() {
               <Mark />
               <span className="site-brand-copy">
                 <strong>ESTET AUTOPLUS</strong>
-                <small>BODY RESTORATION CENTER</small>
+                <small>ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА</small>
               </span>
             </a>
             <button className="menu-close" type="button" aria-label="Закрыть меню" onClick={() => setMenuOpen(false)}>×</button>
           </div>
 
           <nav aria-label="Мобильная навигация">
-            {navigation.map(([label, href], index) => (
+            {navigation.map(([number, label, href]) => (
               <a href={href} key={href} onClick={() => setMenuOpen(false)}>
-                <span>0{index + 1}</span>
+                <span>{number}</span>
                 <strong>{label}</strong>
                 <i>↗</i>
               </a>
@@ -106,7 +108,7 @@ export function Header() {
           </nav>
 
           <div className="mobile-menu-footer">
-            <span>GARAGE LOCATION</span>
+            <span>АДРЕС ЦЕНТРА</span>
             <strong>{site.address}</strong>
             <a href={site.phone.href}>{site.phone.label}</a>
             <a className="button button-primary" href="#estimate" onClick={() => setMenuOpen(false)}>Отправить фото повреждения</a>

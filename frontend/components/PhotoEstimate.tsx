@@ -112,17 +112,23 @@ export function PhotoEstimate() {
     <div className="booking-module" data-reveal>
       <div className="booking-copy">
         <div className="booking-meta">
-          <span>BOOK SERVICE</span>
-          <b>REMOTE DIAGNOSTICS / 01</b>
+          <span>ЗАПИСЬ НА РЕМОНТ</span>
+          <b>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА / 04</b>
         </div>
 
         <h2>
-          Отправьте фото повреждения — <em>подготовим</em> к осмотру
+          Покажите повреждение — <em>подскажем</em>, с чего начать
         </h2>
 
         <p className="booking-lead">
-          Специалист предварительно определит возможный сценарий восстановления и пригласит автомобиль в сервис для очной дефектовки.
+          Отправьте 3–5 фотографий. Мастер обозначит возможный сценарий ремонта, подскажет, что проверить на осмотре, и согласует удобное время визита.
         </p>
+
+        <ul className="booking-photo-guide" aria-label="Какие фотографии нужны">
+          <li><span>01</span><b>Общий вид автомобиля</b></li>
+          <li><span>02</span><b>Повреждение крупным планом</b></li>
+          <li><span>03</span><b>Зазоры и места крепления</b></li>
+        </ul>
 
         <div className="booking-cta-row" aria-label="Способы отправить фотографии">
           <div className="booking-photo-action">
@@ -159,7 +165,7 @@ export function PhotoEstimate() {
 
         <div className="booking-direct">
           <PhoneIcon />
-          <span>Нужна консультация? Позвоните нам</span>
+          <span>Удобнее обсудить голосом?</span>
           <a href={site.phone.href}>{site.phone.label}</a>
           <small>{site.hours}</small>
         </div>
@@ -186,10 +192,10 @@ export function PhotoEstimate() {
 
             <div className="phone-chat" role="log" aria-label="Переписка с клиентом">
               <article className="phone-message is-client">
+                <p>Здравствуйте. На парковке задели правый бок: дверь и порог заметно вмяты, детали держатся на месте. Прикладываю фото. Можно предварительно оценить ремонт?</p>
                 <figure>
-                  <Image src={site.cases[3].before} alt="Повреждённое переднее крыло автомобиля" fill sizes="280px" />
+                  <Image src="/images/cases/jaguar-fpace-before.webp" alt="Автомобиль с повреждённой правой боковиной до кузовного ремонта" fill sizes="280px" />
                 </figure>
-                <p>Здравствуйте. На парковке задели передний бампер и правое крыло. Фара целая, детали держатся на месте. Прикладываю фото. Можно предварительно оценить ремонт?</p>
                 <time>12:46</time>
               </article>
 

@@ -1,4 +1,3 @@
-import { Dir } from "fs";
 import Image from "next/image";
 
 function Arrow() {
@@ -26,7 +25,7 @@ export function HeroBeforeAfter() {
             <b>·</b>
             <span>КУЗОВНОЙ ЦЕНТР</span>
             <b>·</b>
-            <span>GARAGE 01</span>
+            <span>ЦЕНТР 01</span>
           </div>
 
           <h1 className="hero-brand" id="hero-title" aria-label="Estet Autoplus">
@@ -62,8 +61,8 @@ export function HeroBeforeAfter() {
 
         <figure className="hero-visual">
           <Image
-            src="/images/hero/estet-garage-main.png"
-            alt="Фасад центра кузовной реставрации Эстет Автоплюс с зонами приёма и выдачи автомобилей"
+            src="/images/hero/bodyshop-workshop.webp"
+            alt="Светлая профессиональная зона кузовного ремонта с автомобилями на постах"
             fill
             priority
             quality={96}
@@ -71,14 +70,14 @@ export function HeroBeforeAfter() {
           />
           <div className="hero-visual-shade" aria-hidden="true" />
           <figcaption>
-            <span>ESTET AUTOPLUS / MINSK</span>
-            <b>BODY RESTORATION CENTER</b>
+            <span>КУЗОВНОЙ РЕМОНТ / МИНСК</span>
+            <b>ПРОФЕССИОНАЛЬНАЯ РЕМОНТНАЯ ЗОНА</b>
           </figcaption>
         </figure>
       </div>
 
       <div className="hero-scroll" aria-hidden="true">
-        <span>SCROLL TO INSPECT</span>
+        <span>ЛИСТАЙТЕ ДЛЯ ПРОСМОТРА</span>
         <i />
       </div>
     </section>
