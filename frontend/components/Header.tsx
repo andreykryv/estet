@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 const navigation = [
-  ["01", "До / после", "#cases"],
+  ["01", "Проекты", "#cases"],
   ["02", "Услуги", "#services"],
   ["03", "Процесс", "#process"],
   ["04", "Оценка", "#estimate"],
@@ -18,7 +18,7 @@ function Mark() {
   return (
     <span className="brand-mark" aria-hidden="true">
       <i />
-      <b>EA+</b>
+      <b>EAT</b>
     </span>
   );
 }
@@ -28,7 +28,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -49,11 +49,11 @@ export function Header() {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-header-inner">
-        <a className="site-brand" href="#top" aria-label="ЭстетАвтоПлюс — к началу страницы">
+        <a className="site-brand" href="#top" aria-label="Эстет Автоплюс — к началу страницы">
           <Mark />
           <span className="site-brand-copy">
             <strong>ESTET AUTOPLUS</strong>
-            <small>ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА</small>
+            <small>BODY RESTORATION CENTER</small>
           </span>
         </a>
 
@@ -68,7 +68,7 @@ export function Header() {
 
         <div className="header-actions">
           <a className="header-phone" href={site.phone.href}>{site.phone.label}</a>
-          <a className="header-book" href="#estimate">ЗАПИСАТЬСЯ</a>
+          <a className="header-book" href="#estimate">BOOK SERVICE</a>
           <button
             className="menu-trigger"
             type="button"
@@ -91,7 +91,7 @@ export function Header() {
               <Mark />
               <span className="site-brand-copy">
                 <strong>ESTET AUTOPLUS</strong>
-                <small>ЦЕНТР ВОССТАНОВЛЕНИЯ КУЗОВА</small>
+                <small>BODY RESTORATION CENTER</small>
               </span>
             </a>
             <button className="menu-close" type="button" aria-label="Закрыть меню" onClick={() => setMenuOpen(false)}>×</button>
@@ -111,7 +111,7 @@ export function Header() {
             <span>АДРЕС ЦЕНТРА</span>
             <strong>{site.address}</strong>
             <a href={site.phone.href}>{site.phone.label}</a>
-            <a className="button button-primary" href="#estimate" onClick={() => setMenuOpen(false)}>Отправить фото повреждения</a>
+            <a className="button button-primary" href="#estimate" onClick={() => setMenuOpen(false)}>Рассчитать стоимость по фото</a>
           </div>
         </div>
       </div>

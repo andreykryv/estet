@@ -1,0 +1,12 @@
+[
+  {
+    "file": "hero-1280x748.png",
+    "header_bottom_rgb_delta": 3,
+    "pass": true
+  },
+  {
+    "file": "hero-1600x900.png",
+    "header_bottom_rgb_delta": 0,
+    "pass": true
+  }
+]

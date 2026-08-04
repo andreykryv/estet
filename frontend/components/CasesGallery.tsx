@@ -16,13 +16,17 @@ type CasesGalleryProps = {
   cases: readonly CaseItem[];
 };
 
-const INITIAL_VISIBLE_CASES = 4;
+function Arrow() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" />
+    </svg>
+  );
+}
 
 export function CasesGallery({ cases }: CasesGalleryProps) {
-  const [showAll, setShowAll] = useState(false);
   const [selectedCase, setSelectedCase] = useState<CaseItem | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const visibleCases = showAll ? cases : cases.slice(0, INITIAL_VISIBLE_CASES);
 
   useEffect(() => {
     if (selectedCase && dialogRef.current && !dialogRef.current.open) {
@@ -38,9 +42,9 @@ export function CasesGallery({ cases }: CasesGalleryProps) {
   return (
     <>
       <div className="case-catalog" id="cases-catalog">
-        {visibleCases.map((item, index) => (
+        {cases.map((item, index) => (
           <article className="case-card" key={item.id} data-reveal>
-            <button type="button" className="case-card-button" onClick={() => setSelectedCase(item)} aria-label={`Открыть кейс ${item.title}`}>
+            <button type="button" className="case-card-button" onClick={() => setSelectedCase(item)} aria-label={`Открыть проект ${item.title}`}>
               <div className="case-card-images">
                 <figure>
                   <Image src={item.before} alt={`${item.title} до восстановления`} fill priority={index === 0} sizes="(max-width: 760px) 50vw, 25vw" />
@@ -52,23 +56,19 @@ export function CasesGallery({ cases }: CasesGalleryProps) {
                 </figure>
               </div>
               <div className="case-card-copy">
-                <span>РАБОТА {String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.area}</p>
-                <i aria-hidden="true">↗</i>
+                <span>ТИП ПОВРЕЖДЕНИЯ</span>
+                <h3>{item.area}</h3>
+                <p>{item.title}</p>
+                <b>СМОТРЕТЬ ПРОЕКТ <Arrow /></b>
               </div>
             </button>
           </article>
         ))}
       </div>
 
-      {cases.length > INITIAL_VISIBLE_CASES && (
-        <div className="case-more" data-reveal>
-          <button className="button button-outline" type="button" aria-expanded={showAll} onClick={() => setShowAll((current) => !current)}>
-            {showAll ? "Скрыть дополнительные кейсы" : "Открыть полный каталог работ"}
-          </button>
-        </div>
-      )}
+      <div className="case-more" data-reveal>
+        <a className="button button-outline" href="#cases-catalog">СМОТРЕТЬ ВСЕ ПРОЕКТЫ</a>
+      </div>
 
       <dialog
         className="case-dialog"

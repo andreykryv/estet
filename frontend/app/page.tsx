@@ -41,32 +41,25 @@ const trustItems = [
 
 const teamRoles = [
   {
-    code: "ПРИЁМКА",
-    title: "Мастер-приёмщик",
+    code: "01",
+    title: "МАСТЕР-ПРИЁМЩИК",
     image: "/images/team/specialist-1.webp",
-    alt: "Заглушка фотографии мастера-приёмщика",
-    text: "Фиксирует задачу, осматривает автомобиль и переводит повреждение в понятный план дефектовки."
+    alt: "Мастер-приёмщик центра кузовного ремонта",
+    text: "Фиксирует повреждения, согласовывает смету и остаётся на связи во время ремонта."
   },
   {
-    code: "ДЕФЕКТОВКА",
-    title: "Специалист по дефектовке",
+    code: "02",
+    title: "СПЕЦИАЛИСТ ПО ДЕФЕКТОВКЕ",
     image: "/images/team/specialist-2.webp",
-    alt: "Заглушка фотографии специалиста по дефектовке",
-    text: "Проверяет скрытые зоны, измеряет повреждения и формирует точный перечень операций и деталей."
+    alt: "Специалист по дефектовке автомобиля",
+    text: "Разбирает автомобиль, выявляет скрытые повреждения и уточняет объём работ."
   },
   {
-    code: "КУЗОВ",
-    title: "Кузовной мастер",
+    code: "03",
+    title: "КУЗОВНОЙ МАСТЕР",
     image: "/images/team/specialist-3.webp",
-    alt: "Заглушка фотографии кузовного мастера",
-    text: "Восстанавливает геометрию и форму деталей, контролируя сопряжения, точки крепления и зазоры."
-  },
-  {
-    code: "ПОКРАСКА",
-    title: "Маляр-колорист",
-    image: "/images/team/specialist-4.webp",
-    alt: "Заглушка фотографии маляра-колориста",
-    text: "Готовит поверхность, подбирает оттенок и формирует равномерное лакокрасочное покрытие."
+    alt: "Кузовной мастер центра",
+    text: "Восстанавливает геометрию, форму деталей и правильные кузовные зазоры."
   }
 ] as const;
 
@@ -126,15 +119,9 @@ export default function Home() {
 
  <section className="section cases-section" id="cases">
           <div className="shell">
-            <div className="section-heading split-heading" data-reveal>
-              <div>
-                <span className="section-kicker">АРХИВ ВОССТАНОВЛЕНИЙ / 01</span>
-                <h2>До — повреждение.<br />После — целостный автомобиль.</h2>
-              </div>
-              <div className="heading-aside">
-                <p>Сравнение двух состояний показывает результат точнее обещаний. Перемещайте линию на главном кейсе.</p>
-                <a href="#cases-catalog">ОТКРЫТЬ КАТАЛОГ РАБОТ <Arrow /></a>
-              </div>
+            <div className="section-heading archive-heading" data-reveal>
+              <span className="section-kicker">РЕАЛЬНЫЕ ПРОЕКТЫ</span>
+              <h2>ПОКАЗЫВАЕМ, ЧТО БЫЛО ПОВРЕЖДЕНО — И КАК ВОССТАНОВИЛИ АВТОМОБИЛЬ</h2>
             </div>
 
           
@@ -145,21 +132,21 @@ export default function Home() {
           
  <section className="section services-section" id="services">
           <div className="shell">
-            <div className="section-heading split-heading" data-reveal>
+            <div className="section-heading split-heading services-heading" data-reveal>
               <div>
-                <span className="section-kicker">СИСТЕМЫ РЕМОНТА / 02</span>
-                <h2>Полный цикл кузовного восстановления</h2>
+                <span className="section-kicker">УСЛУГИ ЦЕНТРА</span>
+                <h2>ОТ ВМЯТИНЫ ДО ВОССТАНОВЛЕНИЯ ПОСЛЕ ДТП</h2>
               </div>
               <div className="heading-aside">
-                <p>От локальной вмятины до комплексного ремонта после ДТП — единый стандарт диагностики и контроля.</p>
-                <a className="button button-primary" href="#estimate">Отправить фото повреждения <Arrow /></a>
+                <p>Выполняем кузовные и малярные работы в одном центре. После осмотра определим технологию, состав работ и предварительный срок ремонта.</p>
+                <a className="button button-primary" href="#estimate">ОЦЕНИТЬ ПОВРЕЖДЕНИЕ <Arrow /></a>
               </div>
             </div>
 
             <div className="services-grid">
               {site.services.map((service, index) => (
                 <article className="service-card" key={service.code} data-reveal>
-                  <a href="#estimate" aria-label={`${service.title}: отправить фото повреждения`}>
+                  <a href="#estimate" aria-label={`${service.title}: подробнее об услуге`}>
                     <figure>
                       <Image src={service.image} alt={service.alt} fill sizes="(max-width: 700px) 100vw, 50vw" />
                       <figcaption>{String(index + 1).padStart(2, "0")} / {service.code}</figcaption>
@@ -167,7 +154,7 @@ export default function Home() {
                     <div className="service-card-copy">
                       <h3>{service.title}</h3>
                       <p>{service.text}</p>
-                      <span>ЗАПИСАТЬСЯ НА РЕМОНТ <Arrow /></span>
+                      <span>ПОДРОБНЕЕ ОБ УСЛУГЕ <Arrow /></span>
                     </div>
                   </a>
                 </article>
@@ -181,7 +168,8 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading process-heading" data-reveal>
               <span className="section-kicker">ЭТАПЫ ВОССТАНОВЛЕНИЯ / 03</span>
-              <h2>Пять контрольных точек</h2>
+              <h2>5 ЭТАПОВ, НА КОТОРЫХ ВЫ КОНТРОЛИРУЕТЕ РЕМОНТ</h2>
+              <p>Фиксируем повреждения, согласовываем стоимость и показываем результат на ключевых этапах работы.</p>
             </div>
 
             <ol className="process-track">
@@ -214,7 +202,8 @@ export default function Home() {
           <div className="shell">
             <div className="simple-block-heading" data-reveal>
               <span className="section-kicker">КОМАНДА ЦЕНТРА / 05</span>
-              <h2 className="simple-block-title">Команда</h2>
+              <h2 className="simple-block-title">НАША КОМАНДА</h2>
+              <p className="simple-block-lead">Автомобиль проходит через трёх специалистов. Каждый отвечает за свой этап — от первичного осмотра до окраски.</p>
             </div>
 
             <div className="team-cards">

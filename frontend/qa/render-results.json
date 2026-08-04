@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "size": "1280x748",
+      "data": {
+        "viewport": {
+          "w": 1280,
+          "h": 748
+        },
+        "photo": {
+          "x": 400,
+          "y": 0,
+          "width": 880,
+          "height": 748,
+          "right": 1280,
+          "bottom": 748
+        },
+        "copy": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 748,
+          "right": 400,
+          "bottom": 748
+        },
+        "hero": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 748,
+          "right": 1280,
+          "bottom": 748
+        },
+        "image": {
+          "naturalWidth": 880,
+          "naturalHeight": 748
+        },
+        "menuDisplay": "none",
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280
+      },
+      "assertions": {
+        "image_loaded": true,
+        "no_horizontal_overflow": true,
+        "burger_visibility": true,
+        "console_errors_absent": true,
+        "photo_begins_at_copy_edge": true,
+        "copy_width_31_25_percent": true,
+        "photo_not_under_left_copy": true
+      },
+      "console_errors": []
+    },
+    {
+      "size": "1600x900",
+      "data": {
+        "viewport": {
+          "w": 1600,
+          "h": 900
+        },
+        "photo": {
+          "x": 500,
+          "y": 0,
+          "width": 1100,
+          "height": 900,
+          "right": 1600,
+          "bottom": 900
+        },
+        "copy": {
+          "x": 0,
+          "y": 0,
+          "width": 500,
+          "height": 900,
+          "right": 500,
+          "bottom": 900
+        },
+        "hero": {
+          "x": 0,
+          "y": 0,
+          "width": 1600,
+          "height": 900,
+          "right": 1600,
+          "bottom": 900
+        },
+        "image": {
+          "naturalWidth": 880,
+          "naturalHeight": 748
+        },
+        "menuDisplay": "none",
+        "scrollWidth": 1600,
+        "bodyScrollWidth": 1600
+      },
+      "assertions": {
+        "image_loaded": true,
+        "no_horizontal_overflow": true,
+        "burger_visibility": true,
+        "console_errors_absent": true,
+        "photo_begins_at_copy_edge": true,
+        "copy_width_31_25_percent": true,
+        "photo_not_under_left_copy": true
+      },
+      "console_errors": []
+    },
+    {
+      "size": "800x900",
+      "data": {
+        "viewport": {
+          "w": 800,
+          "h": 900
+        },
+        "photo": {
+          "x": 0,
+          "y": 760.6875,
+          "width": 800,
+          "height": 680,
+          "right": 800,
+          "bottom": 1440.6875
+        },
+        "copy": {
+          "x": 0,
+          "y": 66,
+          "width": 800,
+          "height": 694.6875,
+          "right": 800,
+          "bottom": 760.6875
+        },
+        "hero": {
+          "x": 0,
+          "y": 0,
+          "width": 800,
+          "height": 1440.6875,
+          "right": 800,
+          "bottom": 1440.6875
+        },
+        "image": {
+          "naturalWidth": 880,
+          "naturalHeight": 748
+        },
+        "menuDisplay": "grid",
+        "scrollWidth": 800,
+        "bodyScrollWidth": 800
+      },
+      "assertions": {
+        "image_loaded": true,
+        "no_horizontal_overflow": true,
+        "burger_visibility": true,
+        "console_errors_absent": true,
+        "mobile_photo_below_copy": true,
+        "mobile_photo_full_width": true
+      },
+      "console_errors": []
+    },
+    {
+      "size": "390x844",
+      "data": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "photo": {
+          "x": 0,
+          "y": 767.71875,
+          "width": 390,
+          "height": 360,
+          "right": 390,
+          "bottom": 1127.71875
+        },
+        "copy": {
+          "x": 0,
+          "y": 66,
+          "width": 390,
+          "height": 701.71875,
+          "right": 390,
+          "bottom": 767.71875
+        },
+        "hero": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1127.71875,
+          "right": 390,
+          "bottom": 1127.71875
+        },
+        "image": {
+          "naturalWidth": 880,
+          "naturalHeight": 748
+        },
+        "menuDisplay": "grid",
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "assertions": {
+        "image_loaded": true,
+        "no_horizontal_overflow": true,
+        "burger_visibility": true,
+        "console_errors_absent": true,
+        "mobile_photo_below_copy": true,
+        "mobile_photo_full_width": true
+      },
+      "console_errors": []
+    }
+  ]
+}

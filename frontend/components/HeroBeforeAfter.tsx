@@ -2,83 +2,73 @@ import Image from "next/image";
 
 function Arrow() {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" />
+    <svg viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
 
-const heroStats = [
-  { value: "100%", label: "попадание в цвет" },
-  { value: "12", label: "Официальная гарантия" },
-  { value: "1200", label: "восстановленных авто" }
-] as const;
-
 export function HeroBeforeAfter() {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-layout">
-        <div className="hero-copy-panel">
-          <div className="hero-kicker">
+    <section className="hero hero-reference-coded" id="top" aria-labelledby="hero-title">
+      <figure className="hero-reference-photo" aria-hidden="true">
+        <Image
+          src="/images/hero/garage-cars-reference.webp"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+        />
+      </figure>
+
+      <div className="hero-reference-copy">
+        <div className="hero-reference-main">
+          <div className="hero-reference-kicker" aria-label="Минск, кузовной центр, Garage 01">
             <i />
             <span>МИНСК</span>
-            <b>·</b>
             <span>КУЗОВНОЙ ЦЕНТР</span>
-            <b>·</b>
-            <span>ЦЕНТР 01</span>
+            <span>GARAGE 01</span>
           </div>
 
-          <h1 className="hero-brand" id="hero-title" aria-label="Estet Autoplus">
-            <strong>Технологичный</strong>
-            <span> кузовной ремонт и покраска авто в</span>
-            <strong>Минске</strong>
-            <span> под ключ
-            </span>
+          <h1 id="hero-title">
+            <span className="hero-title-accent">Технологичный</span>
+            <span>кузовной ремонт</span>
+            <span>и покраска авто</span>
+            <span>в Минске под ключ</span>
           </h1>
 
-          <p className="hero-lead">
-           Точно восстанавливаем геометрию кузова, подбираем цвет 1:1 и фиксируем стоимость в договоре до начала работ. Рассчитаем стоимость ремонта по фото за 15 минут.
+          <p>
+            Точно восстанавливаем геометрию кузова,<br />
+            подбираем цвет 1:1 и фиксируем стоимость<br />
+            в договоре до начала работ. Рассчитаем<br />
+            стоимость ремонта по фото за 15 минут.
           </p>
 
-          <div className="hero-actions">
-            <a className="button button-primary" href="#estimate">
-              Рассчитать стоимость по фото <Arrow />
+          <div className="hero-reference-actions">
+            <a className="hero-reference-primary" href="#estimate">
+              РАССЧИТАТЬ СТОИМОСТЬ ПО ФОТО <Arrow />
             </a>
-            <a className="button hero-button-secondary" href="#process">
-              Как мы работаем <Arrow />
+            <a className="hero-reference-secondary" href="#process">
+              КАК МЫ РАБОТАЕМ <Arrow />
             </a>
           </div>
-
-          <dl className="hero-stats" aria-label="Структура сайта">
-            {heroStats.map((item) => (
-              <div key={item.label}>
-                <dt>{item.value}</dt>
-                <dd>{item.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <figure className="hero-visual">
-          <Image
-            src="/images/hero/bodyshop-workshop.webp"
-            alt="Светлая профессиональная зона кузовного ремонта с автомобилями на постах"
-            fill
-            priority
-            quality={96}
-            sizes="(max-width: 1100px) 100vw, 54vw"
-          />
-          <div className="hero-visual-shade" aria-hidden="true" />
-          <figcaption>
-            <span>КУЗОВНОЙ РЕМОНТ / МИНСК</span>
-            <b>ПРОФЕССИОНАЛЬНАЯ РЕМОНТНАЯ ЗОНА</b>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="hero-scroll" aria-hidden="true">
-        <span>ЛИСТАЙТЕ ДЛЯ ПРОСМОТРА</span>
-        <i />
+        <dl className="hero-reference-stats">
+          <div>
+            <dt>100%</dt>
+            <dd>ПОПАДАНИЕ<br />В ЦВЕТ</dd>
+          </div>
+          <div>
+            <dt>12</dt>
+            <dd>ОФИЦИАЛЬНАЯ<br />ГАРАНТИЯ<br />МЕСЯЦЕВ</dd>
+          </div>
+          <div>
+            <dt>1200+</dt>
+            <dd>ВОССТАНОВЛЕННЫХ<br />АВТО</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
