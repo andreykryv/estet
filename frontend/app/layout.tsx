@@ -3,13 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ЭстетАвтоПлюс — кузовной ремонт и покраска в Минске",
-  description:
-    "Кузовной ремонт, восстановление автомобилей после ДТП, удаление вмятин и покраска. Минск, ул. Максима Горецкого, 95, корп. 3.",
+  description: "Кузовной ремонт, покраска автомобилей, ремонт бамперов, удаление вмятин, сварочные работы, полировка и антикор в Минске.",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "ЭстетАвтоПлюс — центр восстановления кузова",
-    description:
-      "Инженерный центр кузовного восстановления автомобилей в Минске. Предварительная оценка по фотографиям.",
+    title: "ЭстетАвтоПлюс — кузовной ремонт и покраска",
+    description: "Предварительная оценка ремонта по фото. Минск, ул. Максима Горецкого, 95, корп. 3.",
     type: "website",
     locale: "ru_BY"
   }
@@ -18,14 +16,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>{children}</body>
     </html>
   );

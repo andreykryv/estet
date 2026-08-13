@@ -1,24 +1,23 @@
 # Источники изображений
 
+Дата обновления: 07.08.2026.
+
 ## Главный экран
 
-- `public/images/hero/garage-cars-reference.webp` — фотографическая часть первого референса, предоставленного пользователем. Используется только справа от границы 31,25%.
-- Левая часть hero не содержит растрового продолжения, зеркального кадра или сгенерированного фасада. Прозрачность и переход выполнены CSS.
+- `public/images/hero/atelier-reference.webp` — исходное изображение из переданного проекта. Не изменялось и не заменялось.
 
-## Стоковые фотографии Pexels
+## Новый набор фотографий
 
-- `public/images/hero/bodyshop-workshop.webp` — Renee Razumov, «Car Repair and Maintenance Workshop Interior»: https://www.pexels.com/photo/car-repair-and-maintenance-workshop-interior-33814734/
-- `public/images/editorial/bumper-repair.webp` — «Focused Mechanic Working on Car Bumper Repair»: https://www.pexels.com/photo/focused-mechanic-working-on-car-bumper-repair-29945082/
-- `public/images/editorial/body-welding.webp` — Anastasia Shuraeva, «Man Repairing Broken Car»: https://www.pexels.com/photo/man-repairing-broken-car-8470882/
-- `public/images/editorial/paint-spray.webp` — Mohammad Hammad, «Professional Auto Body Spray Painting Workshop»: https://www.pexels.com/photo/professional-auto-body-spray-painting-workshop-30250199/
-- `public/images/editorial/collision-workshop.webp` — Jimmy Chan, «Auto Repair Workshop»: https://www.pexels.com/photo/auto-repair-workshop-19186528/
+Все остальные фото на странице заменены новым тематическим набором и оптимизированы в WebP. Источники — Pexels, лицензия разрешает бесплатное использование и изменение изображений, в том числе на коммерческих сайтах.
 
-## Фотографии «до / после»
+- `new-dent.webp` — локальный ремонт вмятины / PDR. Исходник: Pexels, photo 35149611.
+- `new-bumper.webp` — ремонт и подгонка бампера. Исходник: Pexels, photo 37809554.
+- `new-paint.webp` — окраска детали в покрасочной зоне. Исходник: Pexels, photo 30250199.
+- `new-welding.webp` — сварочные кузовные работы. Исходник: Pexels, photo 12114680.
+- `new-polish.webp` — машинная полировка кузовной панели. Исходник: Pexels, photo 35149470.
+- `new-inspection.webp` — осмотр автомобиля снизу. Исходник: Pexels, photo 7019605.
+- `new-workshop.webp` — современная рабочая зона автосервиса. Исходник: Pexels, photo 4756887.
 
-Использованы четыре пары из галереи Mirage Body Shop: Mercedes 350d, Jaguar F-Pace, Citroën C4 и Porsche Panamera.
+Фотографии используются как тематические иллюстрации процессов, а не как документальные изображения конкретных работ K1.
 
-Источник: https://miragebodyshop.co.uk/gallery
-
-Перед коммерческой публикацией эти изображения следует заменить собственным портфолио либо получить разрешение правообладателя.
-
-Файлы `public/images/team/specialist-*.webp` — графические заглушки, а не фотографии реальных сотрудников.
+Лицензия: `https://www.pexels.com/license/`

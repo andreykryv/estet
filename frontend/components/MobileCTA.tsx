@@ -1,10 +1,11 @@
 import { site } from "@/content/site";
+import { TelegramIcon, UploadIcon } from "./icons";
 
 export function MobileCTA() {
   return (
     <div className="mobile-cta" aria-label="Быстрые действия">
-      <a href={site.phone.href}>Позвонить</a>
-      <a href="#estimate">Отправить фото</a>
+      <a href={site.telegramUrl} target="_blank" rel="noreferrer"><TelegramIcon />Telegram</a>
+      <a href="#estimate"><UploadIcon />Отправить фото</a>
     </div>
   );
 }

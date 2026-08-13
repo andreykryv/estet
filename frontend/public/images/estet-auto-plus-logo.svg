@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">ЭстетАвтоПлюс</title>
+  <desc id="desc">Фирменный знак ЭстетАвтоПлюс</desc>
+  <rect width="256" height="256" fill="#c1121f"/>
+  <path d="M-12 218 218-12" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10"/>
+  <path d="M54 69h90v29H87v17h49v27H87v17h59v29H54V69Z" fill="#ffffff"/>
+  <path d="M156 69h31v35h35v31h-35v35h-31v-35h-35v-31h35V69Z" fill="#17191b"/>
+</svg>

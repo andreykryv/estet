@@ -1,227 +1,154 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import type { ChangeEvent, MouseEvent, ReactNode } from "react";
+import { TelegramIcon, ViberIcon } from "./icons";
 import { site } from "@/content/site";
 
-const MAX_FILES = 8;
-const TELEGRAM_URL = process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() ?? "";
-const VIBER_URL = process.env.NEXT_PUBLIC_VIBER_URL?.trim() ?? "";
-
-function PhotoIcon() {
+function StatusIcons() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7.5h3.2l1.3-2h7l1.3 2H20v11H4v-11Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
+    <span className="chat-status-icons" aria-hidden="true">
+      <i className="chat-signal"><b /><b /><b /><b /></i>
+      <i className="chat-wifi" />
+      <i className="chat-battery"><b /></i>
+    </span>
   );
 }
 
-function TelegramIcon() {
+function ChatHeader({ time }: { time: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m3.8 11.3 15.9-6.2c.8-.3 1.5.2 1.2 1.5l-2.7 12.8c-.2.9-.8 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4l.3-4.3 7.9-7.1c.3-.3-.1-.5-.5-.2L7.7 13.8l-4.1-1.3c-.9-.3-.9-.9.2-1.2Z" fill="currentColor" />
-    </svg>
+    <>
+      <div className="chat-status"><span>{time}</span><StatusIcons /></div>
+      <div className="chat-header">
+        <span className="chat-back" aria-hidden="true">‹</span>
+        <span className="chat-avatar"><img className="paint-point-logo" src="/images/estet-auto-plus-logo.svg" alt="" /></span>
+        <span className="chat-contact"><strong>ЭстетАвтоПлюс</strong><small>в сети</small></span>
+        <span className="chat-header-actions" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6.8 3.5 9.6 3l2 4.7-1.8 1.5a14.3 14.3 0 0 0 5 5l1.5-1.8 4.7 2-.5 2.8c-.2 1.2-1.3 2-2.5 1.9C11 18.3 5.7 13 4.9 6c-.1-1.2.7-2.3 1.9-2.5Z" /></svg>
+          <span>•••</span>
+        </span>
+      </div>
+    </>
   );
 }
 
-function ViberIcon() {
+function DamagePhoto() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3.5c5 0 8.5 3.2 8.5 7.6 0 2.9-1.6 5.4-4.2 6.7l.7 3-3.4-2.1c-.5.1-1 .1-1.6.1-5 0-8.5-3.2-8.5-7.7S7 3.5 12 3.5Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
-      <path d="M9 7.9c.2-.2.5-.3.8-.1l1.2 1.6c.2.3.2.6 0 .8l-.6.6c.7 1.4 1.8 2.5 3.2 3.2l.6-.6c.2-.2.6-.2.8 0l1.6 1.2c.3.2.3.6.1.8l-.7.8c-.4.4-1 .6-1.5.4-3.7-1.1-6.6-4-7.7-7.7-.2-.6 0-1.2.4-1.5l.8-.7Z" fill="currentColor" />
-      <path d="M13.1 7.2c2 .3 3.5 1.8 3.8 3.8M13.2 9.2c.9.2 1.5.8 1.7 1.7" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
+    <div className="chat-damage-photo" aria-label="Фото повреждённого крыла">
+      <Image src="/images/k1/tg-damage.webp" alt="Вмятина на крыле и царапины на бампере автомобиля" fill sizes="250px" />
+    </div>
   );
 }
 
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7.2 4.5 9.7 8 8.2 9.7c1.3 2.7 3.4 4.8 6.1 6.1l1.7-1.5 3.5 2.5-.8 2.7c-.2.7-.9 1.1-1.6 1-7.1-1-12.6-6.5-13.6-13.6-.1-.7.3-1.4 1-1.6l2.7-.8Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-type MessengerLinkProps = {
-  href: string;
-  className: string;
-  label: string;
-  children: ReactNode;
-};
-
-function MessengerLink({ href, className, label, children }: MessengerLinkProps) {
-  function preventMissingLink(event: MouseEvent<HTMLAnchorElement>) {
-    if (!href) event.preventDefault();
-  }
-
-  return (
-    <a
-      className={`booking-cta ${className}${href ? "" : " is-disabled"}`}
-      href={href || "#"}
-      target={href ? "_blank" : undefined}
-      rel={href ? "noreferrer" : undefined}
-      aria-label={label}
-      aria-disabled={!href}
-      tabIndex={href ? 0 : -1}
-      title={href ? undefined : "Добавьте ссылку в переменные окружения проекта"}
-      onClick={preventMissingLink}
-    >
-      {children}
-    </a>
-  );
+function BubbleTime({ children }: { children: React.ReactNode }) {
+  return <span className="chat-bubble-time">{children}</span>;
 }
 
 export function PhotoEstimate() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [fileStatus, setFileStatus] = useState("");
-
-  async function handleFilesChange(event: ChangeEvent<HTMLInputElement>) {
-    const selectedFiles = Array.from(event.currentTarget.files ?? []).slice(0, MAX_FILES);
-    setFiles(selectedFiles);
-
-    if (!selectedFiles.length) {
-      setFileStatus("");
-      return;
-    }
-
-    const shareData = {
-      files: selectedFiles,
-      title: "Фото повреждения автомобиля",
-      text: "Фото для предварительной оценки в ESTET AUTOPLUS"
-    };
-
-    if (typeof navigator !== "undefined" && navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-      try {
-        await navigator.share(shareData);
-        setFileStatus("Фотографии переданы в выбранное приложение.");
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") {
-          setFileStatus("Отправка отменена. Можно выбрать Telegram или Viber.");
-          return;
-        }
-      }
-    }
-
-    setFileStatus("Фотографии выбраны. Отправьте их через Telegram или Viber.");
-  }
-
   return (
-    <div className="booking-module" data-reveal>
-      <div className="booking-copy">
-        <div className="booking-meta">
-          <span>ЗАПИСЬ НА РЕМОНТ</span>
-          <b>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА / 04</b>
-        </div>
-
+    <div className="photo-estimate-card">
+      <div className="photo-estimate-copy" data-reveal>
+        <span className="photo-estimate-kicker">— РАСЧЕТ СТОИМОСТИ</span>
         <h2>
-          УЗНАЙТЕ <em>ПРЕДВАРИТЕЛЬНУЮ СТОИМОСТЬ РЕМОНТА</em> ДО ВИЗИТА — ПРИШЛИТЕ ФОТО ПОВРЕЖДЕНИЙ
+          Пришлите фото повреждений<br className="estimate-title-break" />
+          в удобный мессенджер —<br className="estimate-title-break" />
+          <span>назовем приблизительную<br className="estimate-title-break" />
+          цену и зафиксируем<br className="estimate-title-break" />
+          за вами подарок</span>
         </h2>
-
-        <p className="booking-lead">
-          Сделайте общий кадр, крупный план и несколько ракурсов. Антон изучит повреждение, подскажет возможный способ ремонта и скажет, нужен ли осмотр.
+        <p>
+          Сделайте 2–3 кадра авто с разных ракурсов — общий план и крупный план. Мастер изучит повреждения, ответит в течение 10–15 минут и назовет стоимость ремонта.
         </p>
 
-        <ul className="booking-photo-guide" aria-label="Какие фотографии нужны">
-          <li><span>01</span><b>Общий вид автомобиля</b></li>
-          <li><span>02</span><b>Повреждение крупным планом</b></li>
-          <li><span>03</span><b>Зазоры и места крепления</b></li>
-        </ul>
-
-        <div className="booking-cta-row" aria-label="Способы отправить фотографии">
-          <div className="booking-photo-action">
-            <input
-              id="damage-photos"
-              name="photos"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-              multiple
-              onChange={handleFilesChange}
-            />
-            <label className="booking-cta booking-cta-primary" htmlFor="damage-photos">
-              <PhotoIcon />
-              <span>{files.length ? `Выбрано: ${files.length}` : "Отправить фото"}</span>
-            </label>
+        <div className="photo-estimate-bonus">
+          <span aria-hidden="true">🎁</span>
+          <div>
+            <strong>Ваш бонус при расчете сегодня:</strong>
+            <p>Бесплатная полировка фар или мойка кузова при заказе ремонта.</p>
           </div>
-
-          <MessengerLink href={TELEGRAM_URL} className="booking-cta-telegram" label="Открыть Telegram">
-            <TelegramIcon />
-            <span>В Telegram</span>
-          </MessengerLink>
-
-          <MessengerLink href={VIBER_URL} className="booking-cta-viber" label="Открыть Viber">
-            <ViberIcon />
-            <span>В Viber</span>
-          </MessengerLink>
         </div>
 
-        {fileStatus && (
-          <p className="booking-file-note" role="status" aria-live="polite">
-            {fileStatus}
-          </p>
-        )}
+        <div className="photo-estimate-actions" aria-label="Связаться с ЭстетАвтоПлюс">
+          <a className="button photo-button-telegram" href={site.telegramUrl} target="_blank" rel="noreferrer">
+            <TelegramIcon /> Написать в Telegram
+          </a>
+          <a className="button photo-button-viber" href={site.viberUrl}>
+            <ViberIcon /> Написать в Viber
+          </a>
+        </div>
 
-        <div className="booking-direct">
-          <PhoneIcon />
-          <span>Удобнее обсудить голосом?</span>
-          <a href={site.phone.href}>{site.phone.label}</a>
-          <small>{site.hours}</small>
+      
+
+        <div className="photo-estimate-callout">
+          <span className="photo-estimate-call-icon" aria-hidden="true">☎</span>
+          <div>
+            <strong>Предпочитаете обсудить голосом?</strong>
+            <p>Позвоните напрямую старшему мастеру: <a href={site.phones[0].href}>{site.phones[0].label}</a></p>
+            <small>Ответим на вопросы, сориентируем по свободной дате и приему авто.</small>
+          </div>
         </div>
       </div>
 
-      <div className="booking-phone-stage" aria-label="Пример консультации по фотографиям">
-        <div className="booking-phone">
-          <div className="booking-phone-screen">
-            <div className="phone-statusbar">
-              <b>13:04</b>
-              <span>● ● ●</span>
-            </div>
-
-            <header className="phone-chat-head">
-              <button type="button" tabIndex={-1} aria-hidden="true">‹</button>
-              <div>
-                <strong>ESTET AUTOPLUS</strong>
-                <small>центр восстановления</small>
+      <div className="chat-showcase" data-reveal aria-label="Пример переписки клиента с мастером">
+        <article className="chat-phone chat-phone-first" aria-label="Клиент отправляет фото повреждения">
+          <div className="chat-phone-shell">
+            <div className="chat-side-button chat-side-button-a" />
+            <div className="chat-side-button chat-side-button-b" />
+            <div className="chat-notch" />
+            <div className="chat-screen">
+              <ChatHeader time="13:04" />
+              <div className="chat-body">
+                <div className="chat-day">Сегодня</div>
+                <div className="chat-bubble chat-bubble-out chat-bubble-photo">
+                  <DamagePhoto />
+                  <span>Добрый день! Подскажите, можно восстановить крыло и бампер без замены?</span>
+                  <BubbleTime>13:07 <b className="chat-read">✓✓</b></BubbleTime>
+                </div>
+                <div className="chat-bubble chat-bubble-in">
+                  Здравствуйте! Да, похоже, крыло можно вытянуть, а бампер восстановить и покрасить. Нужны еще общий план и фото зазора возле фары.
+                  <BubbleTime>13:11</BubbleTime>
+                </div>
+                <div className="chat-bubble chat-bubble-in chat-bubble-price">
+                  <small>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</small>
+                  <strong>650–750 BYN</strong>
+                  <span>Материалы включены · ориентировочно 3 дня</span>
+                  <BubbleTime>13:12</BubbleTime>
+                </div>
               </div>
-              <span>EA+</span>
-            </header>
-
-            <div className="phone-chat-day">Сегодня</div>
-
-            <div className="phone-chat" role="log" aria-label="Переписка с клиентом">
-              <article className="phone-message is-client">
-                <p>Здравствуйте. На парковке задели правый бок: дверь и порог заметно вмяты, детали держатся на месте. Прикладываю фото. Можно предварительно оценить ремонт?</p>
-                <figure>
-                  <Image src="/images/cases/jaguar-fpace-before.webp" alt="Автомобиль с повреждённой правой боковиной до кузовного ремонта" fill sizes="280px" />
-                </figure>
-                <time>12:46</time>
-              </article>
-
-              <article className="phone-message is-service">
-                <p>Добрый день. Фото получили, спасибо. Для предварительной оценки информации достаточно.</p>
-                <time>12:48 ✓✓</time>
-              </article>
-
-              <article className="phone-message is-service">
-                <p>Оптимальный сценарий — сохранить заводские детали: восстановить форму крыла, отремонтировать бампер и крепления, затем подготовить и окрасить повреждённые элементы.</p>
-                <time>12:49 ✓✓</time>
-              </article>
-
-              <article className="phone-message is-service">
-                <p>Чтобы точно определить объём работ, приглашаем вас на осмотр автомобиля в нашем сервисе. Когда вам будет удобно приехать?</p>
-                <time>12:50 ✓✓</time>
-              </article>
-            </div>
-
-            <div className="phone-chat-input" aria-hidden="true">
-              <span>＋</span>
-              <p>Сообщение</p>
-              <b>↗</b>
+              <div className="chat-compose"><span className="chat-emoji">☺</span><span className="chat-input">Сообщение</span><span className="chat-clip">⌕</span><span className="chat-mic">●</span></div>
             </div>
           </div>
-        </div>
+        </article>
+
+        <article className="chat-phone chat-phone-second" aria-label="Продолжение переписки и запись на ремонт">
+          <div className="chat-phone-shell">
+            <div className="chat-side-button chat-side-button-a" />
+            <div className="chat-side-button chat-side-button-b" />
+            <div className="chat-notch" />
+            <div className="chat-screen">
+              <ChatHeader time="13:18" />
+              <div className="chat-body">
+                <div className="chat-day">Сегодня</div>
+                <div className="chat-bubble chat-bubble-in">
+                  Посмотрели дополнительные фото. Предварительная цена остается в диапазоне 650–750 BYN. Точную подтвердим после короткой дефектовки.
+                  <BubbleTime>13:18</BubbleTime>
+                </div>
+                <div className="chat-bubble chat-bubble-out">
+                  Хорошо. Когда можно подъехать на осмотр?
+                  <BubbleTime>13:20 <b className="chat-read">✓✓</b></BubbleTime>
+                </div>
+                <div className="chat-bubble chat-bubble-in">
+                  Есть окно завтра в 15:30. Осмотр займет около 20 минут, сразу назовем точную сумму и срок.
+                  <BubbleTime>13:21</BubbleTime>
+                </div>
+                <div className="chat-bubble chat-bubble-out chat-bubble-short">
+                  Запишите, пожалуйста 👍
+                  <BubbleTime>13:22 <b className="chat-read">✓✓</b></BubbleTime>
+                </div>
+              </div>
+              <div className="chat-compose"><span className="chat-emoji">☺</span><span className="chat-input">Сообщение</span><span className="chat-clip">⌕</span><span className="chat-mic">●</span></div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   );

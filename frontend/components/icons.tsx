@@ -8,6 +8,35 @@ export function ArrowUpRight(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.4" cy="6.8" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+
+export function TelegramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M20.7 4.2 17.9 19c-.2 1-1 1.2-1.8.7l-4.3-3.2-2.1 2c-.2.2-.4.4-.8.4l.3-4.4 8.1-7.3c.4-.3-.1-.5-.5-.2L6.8 13.3l-4.3-1.4c-.9-.3-.9-.9.2-1.3L19.5 4c.8-.3 1.5.2 1.2 1.2Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ViberIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M12.2 3.1c4.8 0 8.5 2.8 8.5 7.6 0 3.7-1.8 6.2-5.1 7.3l-.5.2-.2.5c-.3.8-.8 1.7-1.5 2.2-.2.1-.3.1-.4-.1l-.8-1.9h-.4c-5.1 0-8.5-2.7-8.5-7.7 0-4.9 3.8-8.1 8.9-8.1Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9.1 7.7c.2-.3.5-.3.8-.2l1.1.6c.3.2.4.5.2.8l-.5.8c.5 1 1.4 1.9 2.4 2.4l.8-.5c.3-.2.6-.1.8.2l.6 1.1c.2.3.1.6-.2.8l-.8.6c-.5.4-1.2.5-1.8.2-2.6-1.1-4.6-3.1-5.7-5.7-.3-.6-.2-1.3.2-1.8l.6-.8Z" fill="currentColor" />
+      <path d="M14.2 5.9c2 .4 3.5 2 3.8 4M13.8 8.1c1 .2 1.7 1 1.9 2" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
@@ -40,165 +69,133 @@ export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function SunIcon(props: SVGProps<SVGSVGElement>) {
+export function ContactPhoneIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <svg viewBox="0 0 28 28" aria-hidden="true" {...props}>
+      <path d="M8.2 4.8 11 9.4l-2 2c1.25 2.7 3.45 4.9 6.15 6.15l2-2 4.6 2.8-.55 3.65c-.12.85-.84 1.5-1.7 1.5C11.15 23.5 4.5 16.85 4.5 8.5c0-.86.65-1.58 1.5-1.7l2.2-.32Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M17.8 5.2c2.2.6 3.95 2.35 4.55 4.55M17.9 8.55c.95.3 1.7 1.05 2 2" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+}
+
+export function ContactCameraIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 28 28" aria-hidden="true" {...props}>
+      <path d="M5.2 9.2h4l1.6-2.4h6.4l1.6 2.4h4a2 2 0 0 1 2 2v9.1a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2v-9.1a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="14" cy="15.7" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M20.8 12h.02M14 13.5v4.4M11.8 15.7h4.4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" opacity=".65" />
+    </svg>
+  );
+}
+
+export function ContactRouteIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 28 28" aria-hidden="true" {...props}>
+      <path d="M14 24s7-6.15 7-12.05A7 7 0 1 0 7 11.95C7 17.85 14 24 14 24Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="14" cy="11.8" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4 23.2h6M18 23.2h6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" opacity=".6" />
     </svg>
   );
 }
 
 export function ProcessIcon({ step, ...props }: SVGProps<SVGSVGElement> & { step: number }) {
-  const id = `process-icon-${step}`;
+  const chromeId = `process-chrome-${step}`;
+  const line = {
+    fill: "none",
+    stroke: `url(#${chromeId})`,
+    strokeWidth: 1.55,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const
+  };
+  const soft = { ...line, stroke: "#8e8b87", strokeWidth: 1.2 };
+  const red = { ...line, stroke: "#e15d28", strokeWidth: 1.8 };
 
   return (
-    <svg viewBox="0 0 132 100" aria-hidden="true" focusable="false" {...props}>
+    <svg viewBox="0 0 112 84" aria-hidden="true" focusable="false" {...props}>
       <defs>
-        <linearGradient id={`${id}-metal`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--process-icon-light)" />
-          <stop offset="0.48" stopColor="var(--process-icon-mid)" />
-          <stop offset="1" stopColor="var(--process-icon-dark)" />
+        <linearGradient id={chromeId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#707070" />
+          <stop offset=".28" stopColor="#f4f1ec" />
+          <stop offset=".55" stopColor="#9b9b9b" />
+          <stop offset=".78" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#666666" />
         </linearGradient>
-        <linearGradient id={`${id}-metal-reverse`} x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--process-icon-light)" />
-          <stop offset="0.55" stopColor="var(--process-icon-mid)" />
-          <stop offset="1" stopColor="var(--process-icon-dark)" />
-        </linearGradient>
-        <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--process-icon-glass-hi)" />
-          <stop offset="1" stopColor="var(--process-icon-deep)" />
-        </linearGradient>
-        <linearGradient id={`${id}-paper`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--process-icon-paper)" />
-          <stop offset="1" stopColor="var(--process-icon-paper-shadow)" />
-        </linearGradient>
-        <radialGradient id={`${id}-shine`} cx="34%" cy="24%" r="75%">
-          <stop offset="0" stopColor="var(--process-icon-light)" stopOpacity=".95" />
-          <stop offset=".5" stopColor="var(--process-icon-mid)" stopOpacity=".7" />
-          <stop offset="1" stopColor="var(--process-icon-dark)" stopOpacity=".95" />
-        </radialGradient>
       </defs>
-
-      <ellipse cx="66" cy="89" rx="46" ry="6" fill="var(--process-icon-shadow)" />
+      <ellipse cx="56" cy="72" rx="38" ry="4.2" fill="#000" opacity=".34" />
+      <path d="M14 72h84" stroke="#d8d5d0" strokeOpacity=".13" strokeWidth="1" />
 
       {step === 1 && (
         <>
-          <g transform="translate(2 1) rotate(-7 55 50)">
-            <rect x="29" y="10" width="52" height="76" rx="10" fill={`url(#${id}-metal)`} stroke="var(--process-icon-edge)" strokeWidth="1.2" />
-            <rect x="34" y="16" width="42" height="61" rx="6" fill={`url(#${id}-glass)`} stroke="var(--process-icon-edge)" strokeWidth=".8" />
-            <rect x="48" y="12.5" width="14" height="2" rx="1" fill="var(--process-icon-deep)" opacity=".8" />
-            <circle cx="55" cy="81" r="2.2" fill="var(--process-icon-deep)" opacity=".75" />
-            <rect x="38" y="22" width="34" height="27" rx="3" fill="var(--process-icon-dark)" />
-            <path d="M39.5 45 48 35l6 6 5-5 11.5 10" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".82" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="63.5" cy="29" r="3" fill="var(--process-icon-light)" opacity=".85" />
-            <rect x="39" y="54" width="23" height="2.4" rx="1.2" fill="var(--process-icon-mid)" opacity=".75" />
-            <rect x="39" y="60" width="31" height="2.4" rx="1.2" fill="var(--process-icon-mid)" opacity=".42" />
-            <rect x="39" y="66" width="18" height="2.4" rx="1.2" fill="var(--process-icon-mid)" opacity=".42" />
-          </g>
-          <g transform="translate(75 31) rotate(10 17 23)">
-            <rect x="0" y="0" width="34" height="46" rx="4" fill={`url(#${id}-paper)`} stroke="var(--process-icon-edge)" strokeWidth="1" />
-            <rect x="4" y="5" width="26" height="20" rx="2" fill="var(--process-icon-dark)" />
-            <path d="m5 23 7-8 5 5 4-4 8 8" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".75" strokeWidth="1.6" strokeLinejoin="round" />
-            <rect x="5" y="30" width="21" height="2.2" rx="1.1" fill="var(--process-icon-mid)" />
-            <rect x="5" y="36" width="16" height="2.2" rx="1.1" fill="var(--process-icon-mid)" opacity=".55" />
-          </g>
-          <g transform="translate(89 18)">
-            <circle cx="10" cy="10" r="10" fill="var(--surface-2)" stroke="var(--process-icon-edge)" />
-            <path d="m6 10 2.6 2.7L14.5 7" fill="none" stroke="var(--process-icon-light)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
+          <path d="M17 57h7l4.6-15.2c1.4-4.7 5-7.4 9.7-8.2l26.5-1.2c4.6-.2 8.7 2.2 10.8 6.3l5.2 10.1 8.2 3.6v8.1H17V57Z" {...line} />
+          <path d="m37 33.7 7.2-10.8h16.2l10.3 11.2M31.5 45.7h45.7M29 53.4h10M68.8 53.4h10" {...soft} />
+          <path d="M43.2 24.5 47 34h14.9l-4.2-9.5M50.6 34V24.5" {...soft} />
+          <circle cx="34.2" cy="60.4" r="5" {...line} />
+          <circle cx="72.2" cy="60.4" r="5" {...line} />
+          <path d="m49 45.5 3.4-3.4 3.2 3.2 5.6-6.4" {...red} />
+          <rect x="74" y="12" width="25" height="18.5" rx="3.7" fill="#111" stroke="#d8d5d0" strokeWidth="1.5" />
+          <path d="M80 12 82.2 8.5h8.3l2.3 3.5" {...line} />
+          <circle cx="86.5" cy="21.3" r="5.1" fill="none" stroke="#e15d28" strokeWidth="1.8" />
+          <circle cx="86.5" cy="21.3" r="1.6" fill="#e15d28" />
+          <path d="M77.8 16.6h3" {...soft} />
         </>
       )}
 
       {step === 2 && (
         <>
-          <g transform="translate(5 7)">
-            <path d="M17 55 25 35c1.4-3.6 4.8-6 8.7-6h38.6c3.9 0 7.6 1.7 10 4.7L94 48l13 5.5v15H14V58.5l3-3.5Z" fill={`url(#${id}-metal)`} stroke="var(--process-icon-edge)" strokeWidth="1.2" strokeLinejoin="round" />
-            <path d="m34 31 10-15h28l13 16" fill={`url(#${id}-glass)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" strokeLinejoin="round" />
-            <path d="M47 17v15M72 17l10 15" fill="none" stroke="var(--process-icon-edge)" strokeWidth="1" />
-            <path d="M20 52h72M29 42h9M80 42h9" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round" />
-            <path d="M14 59h15l5 9H14M107 59H93l-5 9h19" fill="var(--process-icon-deep)" opacity=".9" />
-            <circle cx="34" cy="68" r="10" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" strokeWidth="1.2" />
-            <circle cx="34" cy="68" r="4.2" fill="var(--process-icon-mid)" />
-            <circle cx="87" cy="68" r="10" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" strokeWidth="1.2" />
-            <circle cx="87" cy="68" r="4.2" fill="var(--process-icon-mid)" />
-          </g>
-          <g transform="translate(82 54)">
-            <circle cx="17" cy="17" r="14" fill="var(--surface-2)" stroke="var(--process-icon-light)" strokeOpacity=".75" strokeWidth="2" />
-            <circle cx="17" cy="17" r="8" fill="none" stroke="var(--process-icon-mid)" strokeWidth="1.4" strokeDasharray="2.5 2.5" />
-            <path d="m27.5 27.5 10 10" fill="none" stroke="var(--process-icon-light)" strokeWidth="4" strokeLinecap="round" />
-            <path d="M12 17h10M17 12v10" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".85" strokeWidth="1.4" strokeLinecap="round" />
-          </g>
-          <path d="M23 15h13M29.5 8.5v13" fill="none" stroke="var(--process-icon-mid)" strokeWidth="1.3" strokeLinecap="round" opacity=".65" />
+          <path d="M14 57h7l4.8-15c1.4-4.4 5.1-7.3 9.7-7.8l24.8-1.4c4.5-.3 8.7 1.7 11.2 5.5l6.1 9.1 8.9 3.5V59H14v-2Z" {...line} />
+          <path d="m35.4 34.2 7.7-11.4h16.1l10 11.1M30.5 46h46.8M28.5 53.2h9.8M68.5 53.2h8.7" {...soft} />
+          <path d="M43.4 24.4 47.5 34h13.8l-4.2-9.6M50.7 34v-9.6" {...soft} />
+          <circle cx="34.5" cy="60" r="4.9" {...line} />
+          <circle cx="71.3" cy="60" r="4.9" {...line} />
+          <circle cx="79.8" cy="26.8" r="11" fill="#111" stroke="#e15d28" strokeWidth="1.75" />
+          <path d="m87.8 34.8 8.7 8.7" {...red} />
+          <path d="M75.5 26.8h8.6M79.8 22.5v8.6" {...line} />
+          <path d="M24.5 43.4h4M54.5 44.5h4M65 39.5h3" {...red} />
+          <path d="M27.5 17.5h10M32.5 12.5v10" {...soft} />
         </>
       )}
 
       {step === 3 && (
         <>
-          <g transform="translate(10 13)">
-            <path d="M18 58 27 39c1.7-3.5 5.2-5.8 9.1-5.8h42.6c4.1 0 7.8 1.7 10.4 4.9l10.7 13.4 11.2 4.8v13.2H14V61l4-3Z" fill={`url(#${id}-metal)`} stroke="var(--process-icon-edge)" strokeWidth="1.2" strokeLinejoin="round" />
-            <path d="m36 34 10-15h29l12 16" fill={`url(#${id}-glass)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" />
-            <circle cx="36" cy="69" r="8.5" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
-            <circle cx="89" cy="69" r="8.5" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
-          </g>
-          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M17 16v68M115 16v68M17 22h98" stroke="var(--process-icon-light)" strokeWidth="3" />
-            <path d="M27 22v12M105 22v12" stroke="var(--process-icon-mid)" strokeWidth="2" />
-            <path d="M25 46h82M31 41v10M101 41v10" stroke="var(--process-icon-light)" strokeOpacity=".76" strokeWidth="1.5" strokeDasharray="4 3" />
-            <path d="M41 52 57 36M74 36l18 18" stroke="var(--process-icon-light)" strokeOpacity=".55" strokeWidth="1.4" />
-            <path d="m24 84 7-8M108 84l-7-8" stroke="var(--process-icon-mid)" strokeWidth="2" />
-          </g>
-          <g transform="translate(47 3)">
-            <rect x="0" y="0" width="38" height="18" rx="4" fill={`url(#${id}-paper)`} stroke="var(--process-icon-edge)" />
-            <path d="M8 9h22M19 4v10" stroke="var(--process-icon-deep)" strokeWidth="1.2" strokeLinecap="round" />
-          </g>
+          <rect x="17" y="13" width="47" height="57" rx="5" fill="#111" stroke="#d8d5d0" strokeWidth="1.55" />
+          <path d="M31 13V9.5h19V13" {...line} />
+          <rect x="27" y="9" width="27" height="8" rx="3" fill="#151515" stroke="#d8d5d0" strokeWidth="1.35" />
+          <path d="M27.5 27h25M27.5 36h25M27.5 45h17M27.5 55h12" {...soft} />
+          <path d="m50 54 3.1 3.1 6.3-7.2" {...red} />
+          <rect x="68" y="31" width="28" height="38" rx="4.5" fill="#111" stroke="#d8d5d0" strokeWidth="1.55" />
+          <rect x="73" y="36" width="18" height="7.5" rx="1.5" fill="none" stroke="#8e8b87" strokeWidth="1.2" />
+          <path d="M74.5 50h3M82.5 50h3M90 50h1.5M74.5 57h3M82.5 57h3M90 57h1.5M74.5 64h3M82.5 64h3M90 64h1.5" stroke="#d8d5d0" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="82.5" cy="15.5" r="7.5" fill="#111" stroke="#e15d28" strokeWidth="1.7" />
+          <path d="m78.7 15.5 2.5 2.6 5.2-5.8" {...red} />
+          <path d="M93 14h5M95.5 11.5v5" {...soft} />
         </>
       )}
 
       {step === 4 && (
         <>
-          <g transform="translate(13 9)">
-            <path d="M20 53 31 32c2-4 6-6 11-6h39c5 0 10 2 13 6l9 12 10 6v16H15V57l5-4Z" fill={`url(#${id}-shine)`} stroke="var(--process-icon-edge)" strokeWidth="1.2" strokeLinejoin="round" />
-            <path d="M39 27 49 13h28l12 16" fill={`url(#${id}-glass)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" />
-            <path d="M50 14v14M76 14l10 15" fill="none" stroke="var(--process-icon-edge)" />
-            <circle cx="37" cy="66" r="9" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
-            <circle cx="37" cy="66" r="3.8" fill="var(--process-icon-mid)" />
-            <circle cx="91" cy="66" r="9" fill="var(--process-icon-deep)" stroke="var(--process-icon-edge)" />
-            <circle cx="91" cy="66" r="3.8" fill="var(--process-icon-mid)" />
-            <path d="M22 49h17M90 48h14" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".75" strokeWidth="2" strokeLinecap="round" />
-          </g>
-          <g transform="translate(14 12) rotate(-18 24 24)">
-            <path d="M14 14h27l6 7-6 7H28l-8 16H9l8-18-8-6 5-6Z" fill={`url(#${id}-metal-reverse)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" strokeLinejoin="round" />
-            <rect x="1" y="18" width="16" height="7" rx="3.5" fill="var(--process-icon-dark)" />
-            <path d="M45 21h10" fill="none" stroke="var(--process-icon-light)" strokeWidth="2" strokeLinecap="round" />
-          </g>
-          <g fill="var(--process-icon-light)">
-            <circle cx="72" cy="17" r="1.5" opacity=".95" />
-            <circle cx="79" cy="11" r="1.1" opacity=".75" />
-            <circle cx="83" cy="21" r="1.2" opacity=".62" />
-            <circle cx="90" cy="15" r=".9" opacity=".5" />
-          </g>
+          <path d="M24 58h6l4.2-14.2c1.2-4.3 4.7-7.2 9.2-7.7l20.2-1.2c4.5-.2 8.5 2 10.6 6l4.7 9.3 7.1 3.2V61H24v-3Z" {...line} />
+          <path d="m43 36 6.6-10h14.5l8.3 10.3M36 47h42M36 54h9M67 54h9" {...soft} />
+          <circle cx="40" cy="61" r="4.6" {...line} />
+          <circle cx="70.5" cy="61" r="4.6" {...line} />
+          <path d="M18.5 15.5a8 8 0 0 0 9.3 11.7l15.6 15.6 6.3-6.3-15.6-15.6A8 8 0 0 0 22.5 11l4.7 4.7-4.3 4.3-4.4-4.5Z" fill="#111" stroke="#d8d5d0" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M83 18h12l4 4-4 4H84l-4 5h-4l2.7-6.5L76 18h4l3 4" {...line} />
+          <path d="M91 26v7M87 33h8" {...soft} />
+          <circle cx="87" cy="45" r="8" fill="#111" stroke="#e15d28" strokeWidth="1.7" />
+          <path d="m83.2 45 2.5 2.7 5.2-6" {...red} />
         </>
       )}
 
       {step === 5 && (
         <>
-          <g transform="translate(12 19) rotate(-8 31 31)">
-            <rect x="0" y="0" width="62" height="58" rx="6" fill={`url(#${id}-paper)`} stroke="var(--process-icon-edge)" strokeWidth="1.1" />
-            <rect x="8" y="9" width="28" height="5" rx="2.5" fill="var(--process-icon-deep)" opacity=".78" />
-            <rect x="8" y="22" width="43" height="2.8" rx="1.4" fill="var(--process-icon-mid)" />
-            <rect x="8" y="30" width="37" height="2.8" rx="1.4" fill="var(--process-icon-mid)" opacity=".58" />
-            <rect x="8" y="38" width="40" height="2.8" rx="1.4" fill="var(--process-icon-mid)" opacity=".58" />
-            <circle cx="45" cy="47" r="7" fill="none" stroke="var(--process-icon-deep)" strokeWidth="1.7" />
-            <path d="m42 47 2 2 4-5" fill="none" stroke="var(--process-icon-deep)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-          <g transform="translate(57 6)">
-            <path d="M35 4 62 14v22c0 19-11 34-27 43C19 70 8 55 8 36V14L35 4Z" fill={`url(#${id}-metal)`} stroke="var(--process-icon-edge)" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M35 12 54 19v17c0 13-7 24-19 32-12-8-19-19-19-32V19l19-7Z" fill="var(--process-icon-deep)" opacity=".72" />
-            <path d="m24 38 8 8 15-18" fill="none" stroke="var(--process-icon-light)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 19c11-5 21-5 31 0" fill="none" stroke="var(--process-icon-light)" strokeOpacity=".38" strokeWidth="1.2" />
-          </g>
-          <path d="M112 20h10M117 15v10" fill="none" stroke="var(--process-icon-light)" strokeWidth="1.5" strokeLinecap="round" opacity=".72" />
+          <path d="M16 57h7l4.8-15c1.4-4.5 5.2-7.4 9.8-7.8l24.8-1.4c4.6-.2 8.7 1.9 11.1 5.8l5.7 9.2 8.3 3.2v9H16v-3Z" {...line} />
+          <path d="m37.4 34.2 7.2-11.2h16.2l9.7 11.1M31 46.3h48M29 53.4h10M69 53.4h9" {...soft} />
+          <circle cx="35" cy="60" r="5" {...line} />
+          <circle cx="72" cy="60" r="5" {...line} />
+          <path d="M45 24.8 49 34h13.7l-4.1-9.2M52 34v-9.2" {...soft} />
+          <circle cx="88" cy="21" r="11" fill="#111" stroke="#e15d28" strokeWidth="1.8" />
+          <path d="m82.8 21 3.6 3.8 7.4-8.5" {...red} />
+          <path d="M20 17h15M20 17v6M35 17v6M24.5 17c0-5 2.2-8 5.3-8s5.2 3 5.2 8" {...line} />
+          <path d="M92 42h7M95.5 38.5v7M16 31h5M18.5 28.5v5" {...red} />
         </>
       )}
     </svg>
